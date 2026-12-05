@@ -7,7 +7,7 @@ from src.comm.comm_modules import NoComm, BroadcastComm, AttentionComm
 
 
 class SharedActor(nn.Module):
-    """Parameter-shared decentralized actor with pluggable communication and optional CTDE belief head."""
+    """Parameter-shared decentralized actor supporting MLP or GRU memory + pluggable comm."""
 
     def __init__(
         self,
@@ -15,71 +15,118 @@ class SharedActor(nn.Module):
         n_agents: int,
         act_dim: int,
         comm_type: str = "attention",
+        encoder_type: str = "mlp",
         hid_dim: int = 32,
         state_dim: int | None = None,
+        gate_tau: float = 0.0,
     ):
         super().__init__()
         self.n_agents = n_agents
         self.comm_type = comm_type
+        self.encoder_type = encoder_type
         self.hid_dim = hid_dim
         self.state_dim = state_dim if state_dim is not None else obs_dim * n_agents
 
-        self.encoder = nn.Sequential(
-            nn.Linear(obs_dim + n_agents, hid_dim),
-            nn.Tanh(),
-            nn.Linear(hid_dim, hid_dim),
-            nn.Tanh(),
-        )
+        in_dim = obs_dim + n_agents
+        if encoder_type == "mlp":
+            self.encoder = nn.Sequential(
+                nn.Linear(in_dim, hid_dim),
+                nn.Tanh(),
+                nn.Linear(hid_dim, hid_dim),
+                nn.Tanh(),
+            )
+            self.gru = None
+        elif encoder_type == "gru":
+            self.encoder = nn.Sequential(
+                nn.Linear(in_dim, hid_dim),
+                nn.Tanh(),
+            )
+            self.gru = nn.GRU(hid_dim, hid_dim, batch_first=True)
+        else:
+            raise ValueError(f"Unknown encoder_type: {encoder_type}")
 
         if comm_type == "no_comm":
             self.comm = NoComm(hid_dim)
         elif comm_type == "broadcast":
             self.comm = BroadcastComm(hid_dim)
         elif comm_type in ("attention", "belief_attention"):
-            self.comm = AttentionComm(hid_dim)
+            self.comm = AttentionComm(hid_dim, gate_tau=gate_tau)
         else:
             raise ValueError(f"Unknown comm_type: {comm_type}")
 
         self.policy_head = nn.Linear(hid_dim * 2, act_dim)
-
-        # Auxiliary centralized state-decoder head (discarded at decentralized test time)
         self.belief_head = (
             nn.Linear(hid_dim * 2, self.state_dim)
             if comm_type == "belief_attention"
             else None
         )
 
-    def encode_and_comm(self, obs: torch.Tensor):
-        """
-        Args:
-            obs: (B, N, obs_dim)
-        Returns:
-            post_comm: (B, N, 2 * hid_dim)
-            comm_metrics: dict
-        """
-        B, N, _ = obs.shape
-        ids = torch.eye(N, device=obs.device).unsqueeze(0).expand(B, N, N)
-        h = self.encoder(torch.cat([obs, ids], dim=-1))
-        c, comm_metrics = self.comm(h)
-        post_comm = torch.cat([h, c], dim=-1)
-        return post_comm, comm_metrics
+    def init_hidden(self, batch_size: int = 1, device: torch.device | None = None) -> torch.Tensor:
+        return torch.zeros(1, batch_size * self.n_agents, self.hid_dim, device=device)
 
-    def forward(self, obs: torch.Tensor):
-        post_comm, comm_metrics = self.encode_and_comm(obs)
+    def encode_and_comm(
+        self,
+        obs: torch.Tensor,
+        h_gru: torch.Tensor | None = None,
+    ):
+        """
+        Supports two input shapes:
+          - Step mode:     obs (B, N, obs_dim), h_gru (1, B*N, D)
+          - Sequence mode: obs (E, T, N, obs_dim), h_gru None (initializes zeros at t=0)
+        """
+        if obs.dim() == 3:
+            B, N, _ = obs.shape
+            ids = torch.eye(N, device=obs.device).unsqueeze(0).expand(B, N, N)
+            x = self.encoder(torch.cat([obs, ids], dim=-1))  # (B, N, D)
+
+            if self.encoder_type == "gru":
+                if h_gru is None:
+                    h_gru = self.init_hidden(B, obs.device)
+                x_seq = x.reshape(B * N, 1, self.hid_dim)
+                out_seq, next_h_gru = self.gru(x_seq, h_gru)
+                h = out_seq.reshape(B, N, self.hid_dim)
+            else:
+                next_h_gru = None
+                h = x
+
+            c, comm_metrics = self.comm(h)
+            post_comm = torch.cat([h, c], dim=-1)
+            return post_comm, next_h_gru, comm_metrics
+
+        elif obs.dim() == 4:
+            E, T, N, _ = obs.shape
+            ids = torch.eye(N, device=obs.device).view(1, 1, N, N).expand(E, T, N, N)
+            x = self.encoder(torch.cat([obs, ids], dim=-1))  # (E, T, N, D)
+
+            if self.encoder_type == "gru":
+                x_seq = x.permute(0, 2, 1, 3).reshape(E * N, T, self.hid_dim)
+                out_seq, next_h_gru = self.gru(x_seq)
+                h = out_seq.reshape(E, N, T, self.hid_dim).permute(0, 2, 1, 3)
+            else:
+                next_h_gru = None
+                h = x
+
+            h_flat = h.reshape(E * T, N, self.hid_dim)
+            c_flat, comm_metrics = self.comm(h_flat)
+            post_comm_flat = torch.cat([h_flat, c_flat], dim=-1)
+            return post_comm_flat.reshape(E, T, N, self.hid_dim * 2), next_h_gru, comm_metrics
+
+        else:
+            raise ValueError(f"Expected 3D or 4D obs tensor, got {obs.shape}")
+
+    def forward(self, obs: torch.Tensor, h_gru: torch.Tensor | None = None):
+        post_comm, next_h_gru, comm_metrics = self.encode_and_comm(obs, h_gru)
         logits = self.policy_head(post_comm)
-        return logits, comm_metrics
+        return logits, next_h_gru, comm_metrics
 
     def predict_belief(self, obs: torch.Tensor) -> torch.Tensor:
-        """Predicts global state s_t from post-communication embedding [h_t^i || c_t^i]."""
         if self.belief_head is None:
             raise RuntimeError("predict_belief called on actor without belief_head.")
-        post_comm, _ = self.encode_and_comm(obs)
+        post_comm, _, _ = self.encode_and_comm(obs)
         return self.belief_head(post_comm)
 
 
 class CentralizedCritic(nn.Module):
-    """Centralized value function V_phi(s_t) conditioned on global state during training."""
-
     def __init__(self, state_dim: int, hid_dim: int = 64):
         super().__init__()
         self.net = nn.Sequential(
@@ -95,8 +142,6 @@ class CentralizedCritic(nn.Module):
 
 
 class MAPPOTrainer:
-    """Multi-Agent PPO trainer with GAE and optional auxiliary belief-grounding loss."""
-
     def __init__(
         self,
         obs_dim: int,
@@ -104,6 +149,7 @@ class MAPPOTrainer:
         n_agents: int,
         act_dim: int,
         comm_type: str = "attention",
+        encoder_type: str = "mlp",
         lr: float = 1e-3,
         gamma: float = 0.99,
         gae_lambda: float = 0.95,
@@ -111,6 +157,7 @@ class MAPPOTrainer:
         ent_coef: float = 0.01,
         vf_coef: float = 0.5,
         belief_coef: float = 0.5,
+        gate_tau: float = 0.0,
         ppo_epochs: int = 4,
     ):
         self.gamma = gamma
@@ -126,7 +173,9 @@ class MAPPOTrainer:
             n_agents=n_agents,
             act_dim=act_dim,
             comm_type=comm_type,
+            encoder_type=encoder_type,
             state_dim=state_dim,
+            gate_tau=gate_tau,
         )
         self.critic = CentralizedCritic(state_dim=state_dim)
         self.optimizer = torch.optim.Adam(
@@ -148,14 +197,14 @@ class MAPPOTrainer:
 
     def update(
         self,
-        obs_batch: torch.Tensor,       # (M, N, obs_dim)
-        state_batch: torch.Tensor,     # (M, state_dim)
-        act_batch: torch.Tensor,       # (M, N)
-        old_logp_batch: torch.Tensor,  # (M, N)
-        returns: torch.Tensor,         # (M,)
-        advantages: torch.Tensor,      # (M,)
+        obs_seq: torch.Tensor,       # (E, T, N, obs_dim)
+        state_seq: torch.Tensor,     # (E, T, state_dim)
+        act_seq: torch.Tensor,       # (E, T, N)
+        old_logp_seq: torch.Tensor,  # (E, T, N)
+        returns_seq: torch.Tensor,   # (E, T)
+        advantages_seq: torch.Tensor,# (E, T)
     ) -> dict[str, float]:
-        advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+        advantages_seq = (advantages_seq - advantages_seq.mean()) / (advantages_seq.std() + 1e-8)
 
         actor_loss_val = 0.0
         critic_loss_val = 0.0
@@ -163,24 +212,23 @@ class MAPPOTrainer:
         last_comm_metrics = {"attn_entropy": 0.0, "msg_load": 0.0}
 
         for _ in range(self.ppo_epochs):
-            logits, comm_metrics = self.actor(obs_batch)
+            logits, _, comm_metrics = self.actor(obs_seq)  # (E, T, N, act_dim)
             dist = Categorical(logits=logits)
-            new_logp = dist.log_prob(act_batch)
+            new_logp = dist.log_prob(act_seq)
             entropy = dist.entropy().mean()
 
-            # Joint team policy ratio across agents (sum of log-probs)
-            ratio = torch.exp((new_logp - old_logp_batch).sum(dim=-1))
-            surr1 = ratio * advantages
-            surr2 = torch.clamp(ratio, 1.0 - self.clip_eps, 1.0 + self.clip_eps) * advantages
+            ratio = torch.exp((new_logp - old_logp_seq).sum(dim=-1))  # (E, T)
+            surr1 = ratio * advantages_seq
+            surr2 = torch.clamp(ratio, 1.0 - self.clip_eps, 1.0 + self.clip_eps) * advantages_seq
             actor_loss = -torch.min(surr1, surr2).mean() - self.ent_coef * entropy
 
-            values = self.critic(state_batch)
-            critic_loss = F.mse_loss(values, returns)
+            values = self.critic(state_seq)  # (E, T)
+            critic_loss = F.mse_loss(values, returns_seq)
 
-            belief_loss = torch.tensor(0.0, device=obs_batch.device)
+            belief_loss = torch.tensor(0.0, device=obs_seq.device)
             if self.actor.belief_head is not None:
-                pred_state = self.actor.predict_belief(obs_batch)  # (M, N, state_dim)
-                target_state = state_batch.unsqueeze(1).expand_as(pred_state)
+                pred_state = self.actor.predict_belief(obs_seq)  # (E, T, N, state_dim)
+                target_state = state_seq.unsqueeze(2).expand_as(pred_state)
                 belief_loss = F.mse_loss(pred_state, target_state)
 
             loss = actor_loss + self.vf_coef * critic_loss + self.belief_coef * belief_loss

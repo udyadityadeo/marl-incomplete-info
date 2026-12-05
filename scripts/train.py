@@ -15,6 +15,14 @@ def set_seed(seed: int):
     torch.manual_seed(seed)
 
 
+def run_tag(args) -> str:
+    tag = f"{args.comm}_{args.encoder}_N{args.n_agents}_r{args.vis_radius}"
+    if args.gate_tau > 0.0:
+        tag += f"_tau{args.gate_tau}"
+    tag += f"_seed{args.seed}"
+    return tag
+
+
 def train(args):
     set_seed(args.seed)
     base_env = simple_spread.parallel_env(
@@ -34,13 +42,16 @@ def train(args):
         n_agents=args.n_agents,
         act_dim=act_dim,
         comm_type=args.comm,
+        encoder_type=args.encoder,
         lr=args.lr,
         belief_coef=args.belief_coef,
+        gate_tau=args.gate_tau,
     )
 
+    tag = run_tag(args)
     out_dir = Path(args.log_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = out_dir / f"{args.comm}_N{args.n_agents}_r{args.vis_radius}_seed{args.seed}.csv"
+    csv_path = out_dir / f"{tag}.csv"
 
     with open(csv_path, mode="w", newline="") as f:
         writer = csv.writer(f)
@@ -61,11 +72,12 @@ def train(args):
             for pg in trainer.optimizer.param_groups:
                 pg["lr"] = args.lr * max(frac, 0.2)
 
-            obs_buf, state_buf, act_buf, logp_buf, ret_buf, adv_buf = [], [], [], [], [], []
+            obs_eps, state_eps, act_eps, logp_eps, ret_eps, adv_eps = [], [], [], [], [], []
             ep_returns = []
 
             for ep in range(args.episodes_per_update):
                 obs_dict, infos = env.reset(seed=args.seed * 10000 + update * 100 + ep)
+                h_gru = trainer.actor.init_hidden(batch_size=1) if args.encoder == "gru" else None
                 ep_obs, ep_states, ep_acts, ep_logps, ep_rews, ep_vals = [], [], [], [], [], []
 
                 for _ in range(args.max_cycles):
@@ -79,7 +91,7 @@ def train(args):
                     )
 
                     with torch.no_grad():
-                        logits, _ = trainer.actor(obs_t.unsqueeze(0))
+                        logits, h_gru, _ = trainer.actor(obs_t.unsqueeze(0), h_gru)
                         dist = Categorical(logits=logits.squeeze(0))
                         acts = dist.sample()
                         logps = dist.log_prob(acts)
@@ -109,20 +121,20 @@ def train(args):
 
                 rets, advs = trainer.compute_gae(ep_rews, ep_vals, last_value=last_val)
 
-                obs_buf.extend(ep_obs)
-                state_buf.extend(ep_states)
-                act_buf.extend(ep_acts)
-                logp_buf.extend(ep_logps)
-                ret_buf.append(rets)
-                adv_buf.append(advs)
+                obs_eps.append(torch.stack(ep_obs))
+                state_eps.append(torch.stack(ep_states))
+                act_eps.append(torch.stack(ep_acts))
+                logp_eps.append(torch.stack(ep_logps))
+                ret_eps.append(rets)
+                adv_eps.append(advs)
 
             metrics = trainer.update(
-                obs_batch=torch.stack(obs_buf),
-                state_batch=torch.stack(state_buf),
-                act_batch=torch.stack(act_buf),
-                old_logp_batch=torch.stack(logp_buf),
-                returns=torch.cat(ret_buf),
-                advantages=torch.cat(adv_buf),
+                obs_seq=torch.stack(obs_eps),
+                state_seq=torch.stack(state_eps),
+                act_seq=torch.stack(act_eps),
+                old_logp_seq=torch.stack(logp_eps),
+                returns_seq=torch.stack(ret_eps),
+                advantages_seq=torch.stack(adv_eps),
             )
 
             mean_ret = float(np.mean(ep_returns))
@@ -137,18 +149,17 @@ def train(args):
                 round(metrics["belief_loss"], 4),
             ])
 
-            if update % 50 == 0 or update == 1:
+            if update % 100 == 0 or update == 1:
                 print(
-                    f"[{args.comm} | r={args.vis_radius} | s={args.seed}] "
-                    f"Update {update:03d}/{args.updates} | Return: {mean_ret:.2f} | "
-                    f"AttnEntropy: {metrics['attn_entropy']:.3f} | BeliefMSE: {metrics['belief_loss']:.4f}"
+                    f"[{tag}] Update {update:03d}/{args.updates} | Return: {mean_ret:.2f} | "
+                    f"Load: {metrics['msg_load']:.2f} | Entropy: {metrics['attn_entropy']:.3f}"
                 )
 
     print(f"Saved run log -> {csv_path}")
 
     ckpt_dir = Path("checkpoints")
     ckpt_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = ckpt_dir / f"{args.comm}_N{args.n_agents}_r{args.vis_radius}_seed{args.seed}.pt"
+    ckpt_path = ckpt_dir / f"{tag}.pt"
     torch.save({
         "config": vars(args),
         "obs_dim": obs_dim,
@@ -167,16 +178,18 @@ if __name__ == "__main__":
     parser.add_argument(
         "--comm",
         type=str,
-        default="attention",
+        default="belief_attention",
         choices=["no_comm", "broadcast", "attention", "belief_attention"],
     )
-    parser.add_argument("--vis_radius", type=float, default=0.8)
+    parser.add_argument("--encoder", type=str, default="gru", choices=["mlp", "gru"])
+    parser.add_argument("--vis_radius", type=float, default=0.35)
     parser.add_argument("--n_agents", type=int, default=3)
     parser.add_argument("--max_cycles", type=int, default=25)
     parser.add_argument("--updates", type=int, default=1000)
     parser.add_argument("--episodes_per_update", type=int, default=16)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--belief_coef", type=float, default=0.5)
+    parser.add_argument("--gate_tau", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--log_dir", type=str, default="runs")
     args = parser.parse_args()

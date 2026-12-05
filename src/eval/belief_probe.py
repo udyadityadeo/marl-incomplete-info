@@ -1,0 +1,98 @@
+import argparse
+import numpy as np
+import torch
+import torch.nn as nn
+from mpe2.simple_spread import simple_spread
+
+from src.envs.visibility_wrapper import MPEVisibilityWrapper
+from src.algos.mappo import SharedActor
+
+
+def collect_probe_dataset(ckpt_path: str, n_episodes: int = 40, seed: int = 999):
+    ckpt = torch.load(ckpt_path, weights_only=False)
+    cfg = ckpt["config"]
+
+    actor = SharedActor(
+        obs_dim=ckpt["obs_dim"],
+        n_agents=cfg["n_agents"],
+        act_dim=ckpt["act_dim"],
+        comm_type=cfg["comm"],
+        state_dim=ckpt["state_dim"],
+    )
+
+    # Support older 1-layer encoder checkpoints (e.g., seed 42 baselines)
+    if "encoder.2.weight" not in ckpt["actor_state_dict"]:
+        actor.encoder = nn.Sequential(
+            nn.Linear(ckpt["obs_dim"] + cfg["n_agents"], actor.hid_dim),
+            nn.Tanh(),
+        )
+
+    actor.load_state_dict(ckpt["actor_state_dict"])
+    actor.eval()
+
+    base_env = simple_spread.parallel_env(
+        N=cfg["n_agents"],
+        max_cycles=cfg["max_cycles"],
+        continuous_actions=False,
+    )
+    env = MPEVisibilityWrapper(base_env, vis_radius=cfg["vis_radius"])
+
+    embeddings, states, entropies = [], [], []
+    with torch.no_grad():
+        for ep in range(n_episodes):
+            obs_dict, infos = env.reset(seed=seed + ep)
+            for _ in range(cfg["max_cycles"]):
+                obs_t = torch.as_tensor(
+                    np.stack([obs_dict[a] for a in env.agents]),
+                    dtype=torch.float32,
+                ).unsqueeze(0)  # (1, N, obs_dim)
+
+                post_comm, comm_metrics = actor.encode_and_comm(obs_t)  # (1, N, 2*hid_dim)
+                embeddings.append(post_comm.squeeze(0))                 # (N, 2*hid_dim)
+
+                global_state = torch.as_tensor(infos["agent_0"]["global_state"], dtype=torch.float32)
+                states.append(global_state.unsqueeze(0).expand(cfg["n_agents"], -1))
+                entropies.append(comm_metrics["attn_entropy"])
+
+                logits = actor.policy_head(post_comm).squeeze(0)
+                acts = torch.argmax(logits, dim=-1)
+                act_dict = {a: int(acts[i].item()) for i, a in enumerate(env.agents)}
+                obs_dict, _, _, _, infos = env.step(act_dict)
+
+    base_env.close()
+    X = torch.cat(embeddings, dim=0)  # (T*N, 2*hid_dim)
+    Y = torch.cat(states, dim=0)      # (T*N, state_dim)
+    return X, Y, float(np.mean(entropies)), cfg
+
+
+def evaluate_belief_recovery(ckpt_path: str):
+    X, Y, mean_ent, cfg = collect_probe_dataset(ckpt_path)
+
+    split = int(0.8 * len(X))
+    X_train, X_test = X[:split], X[split:]
+    Y_train, Y_test = Y[:split], Y[split:]
+
+    probe = nn.Linear(X.shape[-1], Y.shape[-1])
+    opt = torch.optim.Adam(probe.parameters(), lr=1e-2)
+
+    for _ in range(500):
+        pred = probe(X_train)
+        loss = nn.functional.mse_loss(pred, Y_train)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+    with torch.no_grad():
+        test_mse = float(nn.functional.mse_loss(probe(X_test), Y_test).item())
+
+    print(
+        f"[{cfg['comm']:16s} | r={cfg['vis_radius']}] "
+        f"Global-State Recovery MSE: {test_mse:.4f} | Mean AttnEntropy: {mean_ent:.3f}"
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ckpt", type=str, required=True)
+    args = parser.parse_args()
+    evaluate_belief_recovery(args.ckpt)
