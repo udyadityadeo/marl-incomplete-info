@@ -1,0 +1,80 @@
+checkpoints/no_comm_mlp_N3_r0.2_seed42.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.2915 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.2_seed43.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3110 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.2_seed44.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3409 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.2_seed45.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.2969 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.2_seed46.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3535 | Mean AttnEntropy: 0.000
+checkpoints/broadcast_mlp_N3_r0.2_seed42.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.2598 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.2_seed43.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3824 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.2_seed44.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.2547 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.2_seed45.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3164 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.2_seed46.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.4031 | Mean AttnEntropy: 0.693
+checkpoints/attention_mlp_N3_r0.2_seed42.pt | exit=0
+[attention        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3523 | Mean AttnEntropy: 0.320
+checkpoints/attention_mlp_N3_r0.2_seed43.pt | exit=0
+[attention        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3334 | Mean AttnEntropy: 0.265
+checkpoints/attention_mlp_N3_r0.2_seed44.pt | exit=0
+[attention        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3466 | Mean AttnEntropy: 0.352
+checkpoints/attention_mlp_N3_r0.2_seed45.pt | exit=0
+[attention        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3454 | Mean AttnEntropy: 0.337
+checkpoints/attention_mlp_N3_r0.2_seed46.pt | exit=0
+[attention        | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.2944 | Mean AttnEntropy: 0.267
+checkpoints/belief_attention_mlp_N3_r0.2_seed42.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3562 | Mean AttnEntropy: 0.629
+checkpoints/belief_attention_mlp_N3_r0.2_seed43.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3701 | Mean AttnEntropy: 0.631
+checkpoints/belief_attention_mlp_N3_r0.2_seed44.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3347 | Mean AttnEntropy: 0.675
+checkpoints/belief_attention_mlp_N3_r0.2_seed45.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3194 | Mean AttnEntropy: 0.501
+checkpoints/belief_attention_mlp_N3_r0.2_seed46.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.2] Global-State Recovery MSE: 0.3277 | Mean AttnEntropy: 0.507
+checkpoints/no_comm_mlp_N3_r0.55_seed42.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3176 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.55_seed43.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3077 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.55_seed44.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3259 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.55_seed45.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3182 | Mean AttnEntropy: 0.000
+checkpoints/no_comm_mlp_N3_r0.55_seed46.pt | exit=0
+[no_comm          | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3415 | Mean AttnEntropy: 0.000
+checkpoints/broadcast_mlp_N3_r0.55_seed42.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.2967 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.55_seed43.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3168 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.55_seed44.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.2860 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.55_seed45.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.2865 | Mean AttnEntropy: 0.693
+checkpoints/broadcast_mlp_N3_r0.55_seed46.pt | exit=0
+[broadcast        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.2901 | Mean AttnEntropy: 0.693
+checkpoints/attention_mlp_N3_r0.55_seed42.pt | exit=0
+[attention        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3225 | Mean AttnEntropy: 0.467
+checkpoints/attention_mlp_N3_r0.55_seed43.pt | exit=0
+[attention        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.2680 | Mean AttnEntropy: 0.330
+checkpoints/attention_mlp_N3_r0.55_seed44.pt | exit=0
+[attention        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3099 | Mean AttnEntropy: 0.446
+checkpoints/attention_mlp_N3_r0.55_seed45.pt | exit=0
+[attention        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3040 | Mean AttnEntropy: 0.430
+checkpoints/attention_mlp_N3_r0.55_seed46.pt | exit=0
+[attention        | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3297 | Mean AttnEntropy: 0.427
+checkpoints/belief_attention_mlp_N3_r0.55_seed42.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.2415 | Mean AttnEntropy: 0.538
+checkpoints/belief_attention_mlp_N3_r0.55_seed43.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3476 | Mean AttnEntropy: 0.681
+checkpoints/belief_attention_mlp_N3_r0.55_seed44.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3280 | Mean AttnEntropy: 0.614
+checkpoints/belief_attention_mlp_N3_r0.55_seed45.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.3263 | Mean AttnEntropy: 0.670
+checkpoints/belief_attention_mlp_N3_r0.55_seed46.pt | exit=0
+[belief_attention | mlp | N=3 | r=0.55] Global-State Recovery MSE: 0.2445 | Mean AttnEntropy: 0.571

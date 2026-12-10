@@ -1,0 +1,195 @@
+START attention r=0.20 seed=43
+[attention_mlp_N3_r0.2_seed43] Update 001/1000 | Return: -27.75 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.2_seed43] Update 100/1000 | Return: -25.05 | Load: 1.00 | Entropy: 0.692
+[attention_mlp_N3_r0.2_seed43] Update 200/1000 | Return: -23.88 | Load: 1.00 | Entropy: 0.628
+[attention_mlp_N3_r0.2_seed43] Update 300/1000 | Return: -22.99 | Load: 1.00 | Entropy: 0.319
+[attention_mlp_N3_r0.2_seed43] Update 400/1000 | Return: -23.64 | Load: 1.00 | Entropy: 0.392
+[attention_mlp_N3_r0.2_seed43] Update 500/1000 | Return: -24.30 | Load: 1.00 | Entropy: 0.254
+[attention_mlp_N3_r0.2_seed43] Update 600/1000 | Return: -21.07 | Load: 1.00 | Entropy: 0.242
+[attention_mlp_N3_r0.2_seed43] Update 700/1000 | Return: -21.83 | Load: 1.00 | Entropy: 0.227
+[attention_mlp_N3_r0.2_seed43] Update 800/1000 | Return: -21.93 | Load: 1.00 | Entropy: 0.276
+[attention_mlp_N3_r0.2_seed43] Update 900/1000 | Return: -23.68 | Load: 1.00 | Entropy: 0.247
+[attention_mlp_N3_r0.2_seed43] Update 1000/1000 | Return: -24.04 | Load: 1.00 | Entropy: 0.254
+Saved run log -> runs/attention_mlp_N3_r0.2_seed43.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.2_seed43.pt
+FINISH attention r=0.20 seed=43
+START attention r=0.20 seed=44
+[attention_mlp_N3_r0.2_seed44] Update 001/1000 | Return: -27.05 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.2_seed44] Update 100/1000 | Return: -24.80 | Load: 1.00 | Entropy: 0.676
+[attention_mlp_N3_r0.2_seed44] Update 200/1000 | Return: -24.51 | Load: 1.00 | Entropy: 0.613
+[attention_mlp_N3_r0.2_seed44] Update 300/1000 | Return: -21.84 | Load: 1.00 | Entropy: 0.559
+[attention_mlp_N3_r0.2_seed44] Update 400/1000 | Return: -25.27 | Load: 1.00 | Entropy: 0.410
+[attention_mlp_N3_r0.2_seed44] Update 500/1000 | Return: -20.32 | Load: 1.00 | Entropy: 0.446
+[attention_mlp_N3_r0.2_seed44] Update 600/1000 | Return: -22.11 | Load: 1.00 | Entropy: 0.411
+[attention_mlp_N3_r0.2_seed44] Update 700/1000 | Return: -22.31 | Load: 1.00 | Entropy: 0.368
+[attention_mlp_N3_r0.2_seed44] Update 800/1000 | Return: -24.04 | Load: 1.00 | Entropy: 0.341
+[attention_mlp_N3_r0.2_seed44] Update 900/1000 | Return: -22.39 | Load: 1.00 | Entropy: 0.306
+[attention_mlp_N3_r0.2_seed44] Update 1000/1000 | Return: -22.12 | Load: 1.00 | Entropy: 0.320
+Saved run log -> runs/attention_mlp_N3_r0.2_seed44.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.2_seed44.pt
+FINISH attention r=0.20 seed=44
+START attention r=0.20 seed=45
+[attention_mlp_N3_r0.2_seed45] Update 001/1000 | Return: -27.79 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.2_seed45] Update 100/1000 | Return: -25.76 | Load: 1.00 | Entropy: 0.689
+[attention_mlp_N3_r0.2_seed45] Update 200/1000 | Return: -23.77 | Load: 1.00 | Entropy: 0.684
+[attention_mlp_N3_r0.2_seed45] Update 300/1000 | Return: -24.37 | Load: 1.00 | Entropy: 0.438
+[attention_mlp_N3_r0.2_seed45] Update 400/1000 | Return: -22.10 | Load: 1.00 | Entropy: 0.363
+[attention_mlp_N3_r0.2_seed45] Update 500/1000 | Return: -22.47 | Load: 1.00 | Entropy: 0.397
+[attention_mlp_N3_r0.2_seed45] Update 600/1000 | Return: -22.92 | Load: 1.00 | Entropy: 0.338
+[attention_mlp_N3_r0.2_seed45] Update 700/1000 | Return: -22.83 | Load: 1.00 | Entropy: 0.311
+[attention_mlp_N3_r0.2_seed45] Update 800/1000 | Return: -22.95 | Load: 1.00 | Entropy: 0.300
+[attention_mlp_N3_r0.2_seed45] Update 900/1000 | Return: -21.90 | Load: 1.00 | Entropy: 0.301
+[attention_mlp_N3_r0.2_seed45] Update 1000/1000 | Return: -21.97 | Load: 1.00 | Entropy: 0.311
+Saved run log -> runs/attention_mlp_N3_r0.2_seed45.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.2_seed45.pt
+FINISH attention r=0.20 seed=45
+START attention r=0.20 seed=46
+[attention_mlp_N3_r0.2_seed46] Update 001/1000 | Return: -30.30 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.2_seed46] Update 100/1000 | Return: -24.08 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.2_seed46] Update 200/1000 | Return: -25.11 | Load: 1.00 | Entropy: 0.614
+[attention_mlp_N3_r0.2_seed46] Update 300/1000 | Return: -23.44 | Load: 1.00 | Entropy: 0.317
+[attention_mlp_N3_r0.2_seed46] Update 400/1000 | Return: -21.34 | Load: 1.00 | Entropy: 0.275
+[attention_mlp_N3_r0.2_seed46] Update 500/1000 | Return: -22.14 | Load: 1.00 | Entropy: 0.290
+[attention_mlp_N3_r0.2_seed46] Update 600/1000 | Return: -21.81 | Load: 1.00 | Entropy: 0.291
+[attention_mlp_N3_r0.2_seed46] Update 700/1000 | Return: -20.82 | Load: 1.00 | Entropy: 0.326
+[attention_mlp_N3_r0.2_seed46] Update 800/1000 | Return: -19.92 | Load: 1.00 | Entropy: 0.269
+[attention_mlp_N3_r0.2_seed46] Update 900/1000 | Return: -21.82 | Load: 1.00 | Entropy: 0.251
+[attention_mlp_N3_r0.2_seed46] Update 1000/1000 | Return: -23.84 | Load: 1.00 | Entropy: 0.231
+Saved run log -> runs/attention_mlp_N3_r0.2_seed46.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.2_seed46.pt
+FINISH attention r=0.20 seed=46
+START attention r=0.55 seed=42
+[attention_mlp_N3_r0.55_seed42] Update 001/1000 | Return: -25.87 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.55_seed42] Update 100/1000 | Return: -22.98 | Load: 1.00 | Entropy: 0.685
+[attention_mlp_N3_r0.55_seed42] Update 200/1000 | Return: -21.92 | Load: 1.00 | Entropy: 0.583
+[attention_mlp_N3_r0.55_seed42] Update 300/1000 | Return: -19.77 | Load: 1.00 | Entropy: 0.419
+[attention_mlp_N3_r0.55_seed42] Update 400/1000 | Return: -22.17 | Load: 1.00 | Entropy: 0.410
+[attention_mlp_N3_r0.55_seed42] Update 500/1000 | Return: -17.83 | Load: 1.00 | Entropy: 0.418
+[attention_mlp_N3_r0.55_seed42] Update 600/1000 | Return: -19.73 | Load: 1.00 | Entropy: 0.426
+[attention_mlp_N3_r0.55_seed42] Update 700/1000 | Return: -16.53 | Load: 1.00 | Entropy: 0.446
+[attention_mlp_N3_r0.55_seed42] Update 800/1000 | Return: -19.91 | Load: 1.00 | Entropy: 0.452
+[attention_mlp_N3_r0.55_seed42] Update 900/1000 | Return: -18.36 | Load: 1.00 | Entropy: 0.463
+[attention_mlp_N3_r0.55_seed42] Update 1000/1000 | Return: -18.73 | Load: 1.00 | Entropy: 0.474
+Saved run log -> runs/attention_mlp_N3_r0.55_seed42.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.55_seed42.pt
+FINISH attention r=0.55 seed=42
+START attention r=0.55 seed=43
+[attention_mlp_N3_r0.55_seed43] Update 001/1000 | Return: -27.55 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.55_seed43] Update 100/1000 | Return: -25.11 | Load: 1.00 | Entropy: 0.692
+[attention_mlp_N3_r0.55_seed43] Update 200/1000 | Return: -21.66 | Load: 1.00 | Entropy: 0.484
+[attention_mlp_N3_r0.55_seed43] Update 300/1000 | Return: -22.13 | Load: 1.00 | Entropy: 0.281
+[attention_mlp_N3_r0.55_seed43] Update 400/1000 | Return: -18.47 | Load: 1.00 | Entropy: 0.313
+[attention_mlp_N3_r0.55_seed43] Update 500/1000 | Return: -20.47 | Load: 1.00 | Entropy: 0.278
+[attention_mlp_N3_r0.55_seed43] Update 600/1000 | Return: -17.82 | Load: 1.00 | Entropy: 0.235
+[attention_mlp_N3_r0.55_seed43] Update 700/1000 | Return: -18.85 | Load: 1.00 | Entropy: 0.251
+[attention_mlp_N3_r0.55_seed43] Update 800/1000 | Return: -18.63 | Load: 1.00 | Entropy: 0.247
+[attention_mlp_N3_r0.55_seed43] Update 900/1000 | Return: -19.85 | Load: 1.00 | Entropy: 0.260
+[attention_mlp_N3_r0.55_seed43] Update 1000/1000 | Return: -18.75 | Load: 1.00 | Entropy: 0.254
+Saved run log -> runs/attention_mlp_N3_r0.55_seed43.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.55_seed43.pt
+FINISH attention r=0.55 seed=43
+START attention r=0.55 seed=44
+[attention_mlp_N3_r0.55_seed44] Update 001/1000 | Return: -27.15 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.55_seed44] Update 100/1000 | Return: -24.63 | Load: 1.00 | Entropy: 0.692
+[attention_mlp_N3_r0.55_seed44] Update 200/1000 | Return: -21.85 | Load: 1.00 | Entropy: 0.589
+[attention_mlp_N3_r0.55_seed44] Update 300/1000 | Return: -19.24 | Load: 1.00 | Entropy: 0.519
+[attention_mlp_N3_r0.55_seed44] Update 400/1000 | Return: -21.47 | Load: 1.00 | Entropy: 0.446
+[attention_mlp_N3_r0.55_seed44] Update 500/1000 | Return: -16.36 | Load: 1.00 | Entropy: 0.453
+[attention_mlp_N3_r0.55_seed44] Update 600/1000 | Return: -19.62 | Load: 1.00 | Entropy: 0.399
+[attention_mlp_N3_r0.55_seed44] Update 700/1000 | Return: -18.35 | Load: 1.00 | Entropy: 0.422
+[attention_mlp_N3_r0.55_seed44] Update 800/1000 | Return: -20.15 | Load: 1.00 | Entropy: 0.390
+[attention_mlp_N3_r0.55_seed44] Update 900/1000 | Return: -18.63 | Load: 1.00 | Entropy: 0.389
+[attention_mlp_N3_r0.55_seed44] Update 1000/1000 | Return: -19.53 | Load: 1.00 | Entropy: 0.362
+Saved run log -> runs/attention_mlp_N3_r0.55_seed44.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.55_seed44.pt
+FINISH attention r=0.55 seed=44
+START attention r=0.55 seed=45
+[attention_mlp_N3_r0.55_seed45] Update 001/1000 | Return: -28.00 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.55_seed45] Update 100/1000 | Return: -24.83 | Load: 1.00 | Entropy: 0.687
+[attention_mlp_N3_r0.55_seed45] Update 200/1000 | Return: -20.57 | Load: 1.00 | Entropy: 0.540
+[attention_mlp_N3_r0.55_seed45] Update 300/1000 | Return: -22.68 | Load: 1.00 | Entropy: 0.422
+[attention_mlp_N3_r0.55_seed45] Update 400/1000 | Return: -18.38 | Load: 1.00 | Entropy: 0.367
+[attention_mlp_N3_r0.55_seed45] Update 500/1000 | Return: -19.01 | Load: 1.00 | Entropy: 0.358
+[attention_mlp_N3_r0.55_seed45] Update 600/1000 | Return: -20.12 | Load: 1.00 | Entropy: 0.386
+[attention_mlp_N3_r0.55_seed45] Update 700/1000 | Return: -20.31 | Load: 1.00 | Entropy: 0.372
+[attention_mlp_N3_r0.55_seed45] Update 800/1000 | Return: -18.62 | Load: 1.00 | Entropy: 0.381
+[attention_mlp_N3_r0.55_seed45] Update 900/1000 | Return: -18.63 | Load: 1.00 | Entropy: 0.399
+[attention_mlp_N3_r0.55_seed45] Update 1000/1000 | Return: -18.04 | Load: 1.00 | Entropy: 0.395
+Saved run log -> runs/attention_mlp_N3_r0.55_seed45.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.55_seed45.pt
+FINISH attention r=0.55 seed=45
+START attention r=0.55 seed=46
+[attention_mlp_N3_r0.55_seed46] Update 001/1000 | Return: -30.18 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.55_seed46] Update 100/1000 | Return: -24.01 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.55_seed46] Update 200/1000 | Return: -22.42 | Load: 1.00 | Entropy: 0.442
+[attention_mlp_N3_r0.55_seed46] Update 300/1000 | Return: -18.03 | Load: 1.00 | Entropy: 0.487
+[attention_mlp_N3_r0.55_seed46] Update 400/1000 | Return: -19.17 | Load: 1.00 | Entropy: 0.442
+[attention_mlp_N3_r0.55_seed46] Update 500/1000 | Return: -19.88 | Load: 1.00 | Entropy: 0.401
+[attention_mlp_N3_r0.55_seed46] Update 600/1000 | Return: -19.74 | Load: 1.00 | Entropy: 0.356
+[attention_mlp_N3_r0.55_seed46] Update 700/1000 | Return: -17.69 | Load: 1.00 | Entropy: 0.393
+[attention_mlp_N3_r0.55_seed46] Update 800/1000 | Return: -19.25 | Load: 1.00 | Entropy: 0.402
+[attention_mlp_N3_r0.55_seed46] Update 900/1000 | Return: -18.77 | Load: 1.00 | Entropy: 0.428
+[attention_mlp_N3_r0.55_seed46] Update 1000/1000 | Return: -19.36 | Load: 1.00 | Entropy: 0.370
+Saved run log -> runs/attention_mlp_N3_r0.55_seed46.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.55_seed46.pt
+FINISH attention r=0.55 seed=46
+START attention r=0.80 seed=43
+[attention_mlp_N3_r0.8_seed43] Update 001/1000 | Return: -27.57 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.8_seed43] Update 100/1000 | Return: -23.91 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.8_seed43] Update 200/1000 | Return: -18.99 | Load: 1.00 | Entropy: 0.519
+[attention_mlp_N3_r0.8_seed43] Update 300/1000 | Return: -19.98 | Load: 1.00 | Entropy: 0.371
+[attention_mlp_N3_r0.8_seed43] Update 400/1000 | Return: -17.27 | Load: 1.00 | Entropy: 0.300
+[attention_mlp_N3_r0.8_seed43] Update 500/1000 | Return: -20.38 | Load: 1.00 | Entropy: 0.293
+[attention_mlp_N3_r0.8_seed43] Update 600/1000 | Return: -16.39 | Load: 1.00 | Entropy: 0.284
+[attention_mlp_N3_r0.8_seed43] Update 700/1000 | Return: -18.21 | Load: 1.00 | Entropy: 0.266
+[attention_mlp_N3_r0.8_seed43] Update 800/1000 | Return: -18.27 | Load: 1.00 | Entropy: 0.253
+[attention_mlp_N3_r0.8_seed43] Update 900/1000 | Return: -18.52 | Load: 1.00 | Entropy: 0.295
+[attention_mlp_N3_r0.8_seed43] Update 1000/1000 | Return: -17.14 | Load: 1.00 | Entropy: 0.262
+Saved run log -> runs/attention_mlp_N3_r0.8_seed43.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.8_seed43.pt
+FINISH attention r=0.80 seed=43
+START attention r=0.80 seed=44
+[attention_mlp_N3_r0.8_seed44] Update 001/1000 | Return: -27.32 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.8_seed44] Update 100/1000 | Return: -23.50 | Load: 1.00 | Entropy: 0.691
+[attention_mlp_N3_r0.8_seed44] Update 200/1000 | Return: -21.12 | Load: 1.00 | Entropy: 0.596
+[attention_mlp_N3_r0.8_seed44] Update 300/1000 | Return: -18.88 | Load: 1.00 | Entropy: 0.483
+[attention_mlp_N3_r0.8_seed44] Update 400/1000 | Return: -19.91 | Load: 1.00 | Entropy: 0.595
+[attention_mlp_N3_r0.8_seed44] Update 500/1000 | Return: -16.05 | Load: 1.00 | Entropy: 0.600
+[attention_mlp_N3_r0.8_seed44] Update 600/1000 | Return: -17.48 | Load: 1.00 | Entropy: 0.589
+[attention_mlp_N3_r0.8_seed44] Update 700/1000 | Return: -16.64 | Load: 1.00 | Entropy: 0.577
+[attention_mlp_N3_r0.8_seed44] Update 800/1000 | Return: -18.34 | Load: 1.00 | Entropy: 0.539
+[attention_mlp_N3_r0.8_seed44] Update 900/1000 | Return: -16.56 | Load: 1.00 | Entropy: 0.519
+[attention_mlp_N3_r0.8_seed44] Update 1000/1000 | Return: -16.75 | Load: 1.00 | Entropy: 0.545
+Saved run log -> runs/attention_mlp_N3_r0.8_seed44.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.8_seed44.pt
+FINISH attention r=0.80 seed=44
+START attention r=0.80 seed=45
+[attention_mlp_N3_r0.8_seed45] Update 001/1000 | Return: -27.74 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.8_seed45] Update 100/1000 | Return: -23.86 | Load: 1.00 | Entropy: 0.687
+[attention_mlp_N3_r0.8_seed45] Update 200/1000 | Return: -18.50 | Load: 1.00 | Entropy: 0.354
+[attention_mlp_N3_r0.8_seed45] Update 300/1000 | Return: -18.29 | Load: 1.00 | Entropy: 0.322
+[attention_mlp_N3_r0.8_seed45] Update 400/1000 | Return: -16.69 | Load: 1.00 | Entropy: 0.270
+[attention_mlp_N3_r0.8_seed45] Update 500/1000 | Return: -17.04 | Load: 1.00 | Entropy: 0.262
+[attention_mlp_N3_r0.8_seed45] Update 600/1000 | Return: -18.71 | Load: 1.00 | Entropy: 0.245
+[attention_mlp_N3_r0.8_seed45] Update 700/1000 | Return: -18.67 | Load: 1.00 | Entropy: 0.242
+[attention_mlp_N3_r0.8_seed45] Update 800/1000 | Return: -17.76 | Load: 1.00 | Entropy: 0.264
+[attention_mlp_N3_r0.8_seed45] Update 900/1000 | Return: -15.37 | Load: 1.00 | Entropy: 0.294
+[attention_mlp_N3_r0.8_seed45] Update 1000/1000 | Return: -17.16 | Load: 1.00 | Entropy: 0.236
+Saved run log -> runs/attention_mlp_N3_r0.8_seed45.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.8_seed45.pt
+FINISH attention r=0.80 seed=45
+START attention r=0.80 seed=46
+[attention_mlp_N3_r0.8_seed46] Update 001/1000 | Return: -30.19 | Load: 1.00 | Entropy: 0.693
+[attention_mlp_N3_r0.8_seed46] Update 100/1000 | Return: -23.97 | Load: 1.00 | Entropy: 0.692
+[attention_mlp_N3_r0.8_seed46] Update 200/1000 | Return: -21.15 | Load: 1.00 | Entropy: 0.475
+[attention_mlp_N3_r0.8_seed46] Update 300/1000 | Return: -16.68 | Load: 1.00 | Entropy: 0.380
+[attention_mlp_N3_r0.8_seed46] Update 400/1000 | Return: -18.61 | Load: 1.00 | Entropy: 0.376
+[attention_mlp_N3_r0.8_seed46] Update 500/1000 | Return: -18.55 | Load: 1.00 | Entropy: 0.267
+[attention_mlp_N3_r0.8_seed46] Update 600/1000 | Return: -17.33 | Load: 1.00 | Entropy: 0.263
+[attention_mlp_N3_r0.8_seed46] Update 700/1000 | Return: -16.00 | Load: 1.00 | Entropy: 0.242
+[attention_mlp_N3_r0.8_seed46] Update 800/1000 | Return: -16.23 | Load: 1.00 | Entropy: 0.266
+[attention_mlp_N3_r0.8_seed46] Update 900/1000 | Return: -16.77 | Load: 1.00 | Entropy: 0.258
+[attention_mlp_N3_r0.8_seed46] Update 1000/1000 | Return: -20.97 | Load: 1.00 | Entropy: 0.232
+Saved run log -> runs/attention_mlp_N3_r0.8_seed46.csv
+Saved model checkpoint -> checkpoints/attention_mlp_N3_r0.8_seed46.pt
+FINISH attention r=0.80 seed=46

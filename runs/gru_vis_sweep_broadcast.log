@@ -1,0 +1,225 @@
+START broadcast r=0.20 seed=42
+[broadcast_gru_N3_r0.2_seed42] Update 001/1000 | Return: -26.63 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 100/1000 | Return: -25.35 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 200/1000 | Return: -24.04 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 300/1000 | Return: -23.36 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 400/1000 | Return: -22.60 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 500/1000 | Return: -23.44 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 600/1000 | Return: -22.75 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 700/1000 | Return: -22.57 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 800/1000 | Return: -21.89 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 900/1000 | Return: -21.26 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed42] Update 1000/1000 | Return: -23.41 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.2_seed42.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.2_seed42.pt
+FINISH broadcast r=0.20 seed=42
+START broadcast r=0.20 seed=43
+[broadcast_gru_N3_r0.2_seed43] Update 001/1000 | Return: -27.15 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 100/1000 | Return: -24.59 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 200/1000 | Return: -24.18 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 300/1000 | Return: -24.80 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 400/1000 | Return: -23.96 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 500/1000 | Return: -23.69 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 600/1000 | Return: -21.46 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 700/1000 | Return: -22.07 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 800/1000 | Return: -23.46 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 900/1000 | Return: -23.08 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed43] Update 1000/1000 | Return: -20.88 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.2_seed43.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.2_seed43.pt
+FINISH broadcast r=0.20 seed=43
+START broadcast r=0.20 seed=44
+[broadcast_gru_N3_r0.2_seed44] Update 001/1000 | Return: -27.32 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 100/1000 | Return: -24.13 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 200/1000 | Return: -23.65 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 300/1000 | Return: -22.56 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 400/1000 | Return: -24.38 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 500/1000 | Return: -19.77 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 600/1000 | Return: -22.66 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 700/1000 | Return: -22.54 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 800/1000 | Return: -23.94 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 900/1000 | Return: -22.07 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed44] Update 1000/1000 | Return: -20.55 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.2_seed44.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.2_seed44.pt
+FINISH broadcast r=0.20 seed=44
+START broadcast r=0.20 seed=45
+[broadcast_gru_N3_r0.2_seed45] Update 001/1000 | Return: -29.34 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 100/1000 | Return: -27.23 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 200/1000 | Return: -23.24 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 300/1000 | Return: -23.81 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 400/1000 | Return: -21.06 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 500/1000 | Return: -23.05 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 600/1000 | Return: -23.44 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 700/1000 | Return: -22.26 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 800/1000 | Return: -21.85 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 900/1000 | Return: -19.65 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed45] Update 1000/1000 | Return: -22.22 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.2_seed45.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.2_seed45.pt
+FINISH broadcast r=0.20 seed=45
+START broadcast r=0.20 seed=46
+[broadcast_gru_N3_r0.2_seed46] Update 001/1000 | Return: -29.04 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 100/1000 | Return: -23.89 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 200/1000 | Return: -25.54 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 300/1000 | Return: -22.92 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 400/1000 | Return: -20.90 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 500/1000 | Return: -23.90 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 600/1000 | Return: -23.30 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 700/1000 | Return: -22.11 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 800/1000 | Return: -23.50 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 900/1000 | Return: -21.23 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.2_seed46] Update 1000/1000 | Return: -24.33 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.2_seed46.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.2_seed46.pt
+FINISH broadcast r=0.20 seed=46
+START broadcast r=0.55 seed=42
+[broadcast_gru_N3_r0.55_seed42] Update 001/1000 | Return: -26.63 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 100/1000 | Return: -23.90 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 200/1000 | Return: -22.82 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 300/1000 | Return: -21.47 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 400/1000 | Return: -21.19 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 500/1000 | Return: -20.19 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 600/1000 | Return: -19.84 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 700/1000 | Return: -20.49 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 800/1000 | Return: -18.59 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 900/1000 | Return: -18.91 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed42] Update 1000/1000 | Return: -21.06 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.55_seed42.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.55_seed42.pt
+FINISH broadcast r=0.55 seed=42
+START broadcast r=0.55 seed=43
+[broadcast_gru_N3_r0.55_seed43] Update 001/1000 | Return: -27.14 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 100/1000 | Return: -25.03 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 200/1000 | Return: -21.59 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 300/1000 | Return: -21.33 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 400/1000 | Return: -19.04 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 500/1000 | Return: -22.06 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 600/1000 | Return: -17.18 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 700/1000 | Return: -19.64 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 800/1000 | Return: -18.51 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 900/1000 | Return: -21.12 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed43] Update 1000/1000 | Return: -17.96 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.55_seed43.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.55_seed43.pt
+FINISH broadcast r=0.55 seed=43
+START broadcast r=0.55 seed=44
+[broadcast_gru_N3_r0.55_seed44] Update 001/1000 | Return: -27.32 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 100/1000 | Return: -25.01 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 200/1000 | Return: -21.98 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 300/1000 | Return: -21.10 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 400/1000 | Return: -21.25 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 500/1000 | Return: -16.88 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 600/1000 | Return: -19.62 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 700/1000 | Return: -19.68 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 800/1000 | Return: -18.44 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 900/1000 | Return: -17.85 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed44] Update 1000/1000 | Return: -17.24 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.55_seed44.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.55_seed44.pt
+FINISH broadcast r=0.55 seed=44
+START broadcast r=0.55 seed=45
+[broadcast_gru_N3_r0.55_seed45] Update 001/1000 | Return: -29.34 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 100/1000 | Return: -25.79 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 200/1000 | Return: -20.65 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 300/1000 | Return: -24.37 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 400/1000 | Return: -18.73 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 500/1000 | Return: -19.87 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 600/1000 | Return: -19.72 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 700/1000 | Return: -21.95 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 800/1000 | Return: -17.91 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 900/1000 | Return: -19.48 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed45] Update 1000/1000 | Return: -19.69 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.55_seed45.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.55_seed45.pt
+FINISH broadcast r=0.55 seed=45
+START broadcast r=0.55 seed=46
+[broadcast_gru_N3_r0.55_seed46] Update 001/1000 | Return: -29.11 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 100/1000 | Return: -24.04 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 200/1000 | Return: -23.79 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 300/1000 | Return: -20.61 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 400/1000 | Return: -19.85 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 500/1000 | Return: -20.50 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 600/1000 | Return: -21.74 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 700/1000 | Return: -20.35 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 800/1000 | Return: -19.42 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 900/1000 | Return: -19.62 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.55_seed46] Update 1000/1000 | Return: -20.39 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.55_seed46.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.55_seed46.pt
+FINISH broadcast r=0.55 seed=46
+START broadcast r=0.80 seed=42
+[broadcast_gru_N3_r0.8_seed42] Update 001/1000 | Return: -26.63 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 100/1000 | Return: -22.98 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 200/1000 | Return: -18.44 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 300/1000 | Return: -18.36 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 400/1000 | Return: -19.63 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 500/1000 | Return: -21.54 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 600/1000 | Return: -17.03 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 700/1000 | Return: -16.61 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 800/1000 | Return: -16.92 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 900/1000 | Return: -18.09 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed42] Update 1000/1000 | Return: -16.51 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.8_seed42.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.8_seed42.pt
+FINISH broadcast r=0.80 seed=42
+START broadcast r=0.80 seed=43
+[broadcast_gru_N3_r0.8_seed43] Update 001/1000 | Return: -27.10 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 100/1000 | Return: -23.45 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 200/1000 | Return: -19.47 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 300/1000 | Return: -19.64 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 400/1000 | Return: -18.01 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 500/1000 | Return: -20.40 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 600/1000 | Return: -16.00 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 700/1000 | Return: -18.87 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 800/1000 | Return: -16.53 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 900/1000 | Return: -17.68 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed43] Update 1000/1000 | Return: -17.23 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.8_seed43.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.8_seed43.pt
+FINISH broadcast r=0.80 seed=43
+START broadcast r=0.80 seed=44
+[broadcast_gru_N3_r0.8_seed44] Update 001/1000 | Return: -27.19 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 100/1000 | Return: -22.93 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 200/1000 | Return: -20.73 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 300/1000 | Return: -18.76 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 400/1000 | Return: -18.72 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 500/1000 | Return: -15.84 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 600/1000 | Return: -19.96 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 700/1000 | Return: -18.43 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 800/1000 | Return: -17.86 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 900/1000 | Return: -16.84 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed44] Update 1000/1000 | Return: -15.49 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.8_seed44.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.8_seed44.pt
+FINISH broadcast r=0.80 seed=44
+START broadcast r=0.80 seed=45
+[broadcast_gru_N3_r0.8_seed45] Update 001/1000 | Return: -29.16 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 100/1000 | Return: -25.44 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 200/1000 | Return: -19.82 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 300/1000 | Return: -18.52 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 400/1000 | Return: -16.93 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 500/1000 | Return: -17.55 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 600/1000 | Return: -16.91 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 700/1000 | Return: -19.33 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 800/1000 | Return: -16.32 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 900/1000 | Return: -17.20 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed45] Update 1000/1000 | Return: -17.21 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.8_seed45.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.8_seed45.pt
+FINISH broadcast r=0.80 seed=45
+START broadcast r=0.80 seed=46
+[broadcast_gru_N3_r0.8_seed46] Update 001/1000 | Return: -28.91 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 100/1000 | Return: -22.05 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 200/1000 | Return: -22.50 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 300/1000 | Return: -18.33 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 400/1000 | Return: -18.74 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 500/1000 | Return: -17.47 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 600/1000 | Return: -19.34 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 700/1000 | Return: -17.38 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 800/1000 | Return: -17.21 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 900/1000 | Return: -17.39 | Load: 1.00 | Entropy: 0.693
+[broadcast_gru_N3_r0.8_seed46] Update 1000/1000 | Return: -19.66 | Load: 1.00 | Entropy: 0.693
+Saved run log -> runs/broadcast_gru_N3_r0.8_seed46.csv
+Saved model checkpoint -> checkpoints/broadcast_gru_N3_r0.8_seed46.pt
+FINISH broadcast r=0.80 seed=46

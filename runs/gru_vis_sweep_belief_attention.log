@@ -1,0 +1,225 @@
+START belief_attention r=0.20 seed=42
+[belief_attention_gru_N3_r0.2_seed42] Update 001/1000 | Return: -24.86 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.2_seed42] Update 100/1000 | Return: -23.81 | Load: 1.00 | Entropy: 0.680
+[belief_attention_gru_N3_r0.2_seed42] Update 200/1000 | Return: -23.47 | Load: 1.00 | Entropy: 0.676
+[belief_attention_gru_N3_r0.2_seed42] Update 300/1000 | Return: -23.11 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.2_seed42] Update 400/1000 | Return: -23.49 | Load: 1.00 | Entropy: 0.683
+[belief_attention_gru_N3_r0.2_seed42] Update 500/1000 | Return: -23.81 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.2_seed42] Update 600/1000 | Return: -24.92 | Load: 1.00 | Entropy: 0.683
+[belief_attention_gru_N3_r0.2_seed42] Update 700/1000 | Return: -21.37 | Load: 1.00 | Entropy: 0.686
+[belief_attention_gru_N3_r0.2_seed42] Update 800/1000 | Return: -22.32 | Load: 1.00 | Entropy: 0.685
+[belief_attention_gru_N3_r0.2_seed42] Update 900/1000 | Return: -22.91 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.2_seed42] Update 1000/1000 | Return: -22.70 | Load: 1.00 | Entropy: 0.687
+Saved run log -> runs/belief_attention_gru_N3_r0.2_seed42.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.2_seed42.pt
+FINISH belief_attention r=0.20 seed=42
+START belief_attention r=0.20 seed=43
+[belief_attention_gru_N3_r0.2_seed43] Update 001/1000 | Return: -27.12 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.2_seed43] Update 100/1000 | Return: -22.43 | Load: 1.00 | Entropy: 0.672
+[belief_attention_gru_N3_r0.2_seed43] Update 200/1000 | Return: -24.21 | Load: 1.00 | Entropy: 0.658
+[belief_attention_gru_N3_r0.2_seed43] Update 300/1000 | Return: -24.57 | Load: 1.00 | Entropy: 0.667
+[belief_attention_gru_N3_r0.2_seed43] Update 400/1000 | Return: -22.52 | Load: 1.00 | Entropy: 0.685
+[belief_attention_gru_N3_r0.2_seed43] Update 500/1000 | Return: -23.70 | Load: 1.00 | Entropy: 0.686
+[belief_attention_gru_N3_r0.2_seed43] Update 600/1000 | Return: -20.98 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.2_seed43] Update 700/1000 | Return: -22.14 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.2_seed43] Update 800/1000 | Return: -22.69 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.2_seed43] Update 900/1000 | Return: -24.47 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.2_seed43] Update 1000/1000 | Return: -21.58 | Load: 1.00 | Entropy: 0.690
+Saved run log -> runs/belief_attention_gru_N3_r0.2_seed43.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.2_seed43.pt
+FINISH belief_attention r=0.20 seed=43
+START belief_attention r=0.20 seed=44
+[belief_attention_gru_N3_r0.2_seed44] Update 001/1000 | Return: -28.54 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.2_seed44] Update 100/1000 | Return: -24.11 | Load: 1.00 | Entropy: 0.686
+[belief_attention_gru_N3_r0.2_seed44] Update 200/1000 | Return: -24.00 | Load: 1.00 | Entropy: 0.656
+[belief_attention_gru_N3_r0.2_seed44] Update 300/1000 | Return: -21.07 | Load: 1.00 | Entropy: 0.668
+[belief_attention_gru_N3_r0.2_seed44] Update 400/1000 | Return: -25.14 | Load: 1.00 | Entropy: 0.672
+[belief_attention_gru_N3_r0.2_seed44] Update 500/1000 | Return: -21.68 | Load: 1.00 | Entropy: 0.670
+[belief_attention_gru_N3_r0.2_seed44] Update 600/1000 | Return: -22.41 | Load: 1.00 | Entropy: 0.680
+[belief_attention_gru_N3_r0.2_seed44] Update 700/1000 | Return: -21.95 | Load: 1.00 | Entropy: 0.684
+[belief_attention_gru_N3_r0.2_seed44] Update 800/1000 | Return: -22.31 | Load: 1.00 | Entropy: 0.685
+[belief_attention_gru_N3_r0.2_seed44] Update 900/1000 | Return: -20.20 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.2_seed44] Update 1000/1000 | Return: -21.12 | Load: 1.00 | Entropy: 0.687
+Saved run log -> runs/belief_attention_gru_N3_r0.2_seed44.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.2_seed44.pt
+FINISH belief_attention r=0.20 seed=44
+START belief_attention r=0.20 seed=45
+[belief_attention_gru_N3_r0.2_seed45] Update 001/1000 | Return: -28.15 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.2_seed45] Update 100/1000 | Return: -25.70 | Load: 1.00 | Entropy: 0.678
+[belief_attention_gru_N3_r0.2_seed45] Update 200/1000 | Return: -23.54 | Load: 1.00 | Entropy: 0.686
+[belief_attention_gru_N3_r0.2_seed45] Update 300/1000 | Return: -23.23 | Load: 1.00 | Entropy: 0.684
+[belief_attention_gru_N3_r0.2_seed45] Update 400/1000 | Return: -22.45 | Load: 1.00 | Entropy: 0.668
+[belief_attention_gru_N3_r0.2_seed45] Update 500/1000 | Return: -22.54 | Load: 1.00 | Entropy: 0.661
+[belief_attention_gru_N3_r0.2_seed45] Update 600/1000 | Return: -23.63 | Load: 1.00 | Entropy: 0.676
+[belief_attention_gru_N3_r0.2_seed45] Update 700/1000 | Return: -23.75 | Load: 1.00 | Entropy: 0.678
+[belief_attention_gru_N3_r0.2_seed45] Update 800/1000 | Return: -21.43 | Load: 1.00 | Entropy: 0.678
+[belief_attention_gru_N3_r0.2_seed45] Update 900/1000 | Return: -22.20 | Load: 1.00 | Entropy: 0.680
+[belief_attention_gru_N3_r0.2_seed45] Update 1000/1000 | Return: -21.71 | Load: 1.00 | Entropy: 0.684
+Saved run log -> runs/belief_attention_gru_N3_r0.2_seed45.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.2_seed45.pt
+FINISH belief_attention r=0.20 seed=45
+START belief_attention r=0.20 seed=46
+[belief_attention_gru_N3_r0.2_seed46] Update 001/1000 | Return: -30.14 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.2_seed46] Update 100/1000 | Return: -23.36 | Load: 1.00 | Entropy: 0.683
+[belief_attention_gru_N3_r0.2_seed46] Update 200/1000 | Return: -23.01 | Load: 1.00 | Entropy: 0.573
+[belief_attention_gru_N3_r0.2_seed46] Update 300/1000 | Return: -20.17 | Load: 1.00 | Entropy: 0.674
+[belief_attention_gru_N3_r0.2_seed46] Update 400/1000 | Return: -21.58 | Load: 1.00 | Entropy: 0.673
+[belief_attention_gru_N3_r0.2_seed46] Update 500/1000 | Return: -23.01 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.2_seed46] Update 600/1000 | Return: -23.65 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.2_seed46] Update 700/1000 | Return: -20.66 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.2_seed46] Update 800/1000 | Return: -21.91 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.2_seed46] Update 900/1000 | Return: -21.25 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.2_seed46] Update 1000/1000 | Return: -22.49 | Load: 1.00 | Entropy: 0.690
+Saved run log -> runs/belief_attention_gru_N3_r0.2_seed46.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.2_seed46.pt
+FINISH belief_attention r=0.20 seed=46
+START belief_attention r=0.55 seed=42
+[belief_attention_gru_N3_r0.55_seed42] Update 001/1000 | Return: -25.12 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.55_seed42] Update 100/1000 | Return: -23.44 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.55_seed42] Update 200/1000 | Return: -19.41 | Load: 1.00 | Entropy: 0.641
+[belief_attention_gru_N3_r0.55_seed42] Update 300/1000 | Return: -21.09 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.55_seed42] Update 400/1000 | Return: -20.29 | Load: 1.00 | Entropy: 0.683
+[belief_attention_gru_N3_r0.55_seed42] Update 500/1000 | Return: -21.13 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.55_seed42] Update 600/1000 | Return: -20.60 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.55_seed42] Update 700/1000 | Return: -17.67 | Load: 1.00 | Entropy: 0.685
+[belief_attention_gru_N3_r0.55_seed42] Update 800/1000 | Return: -18.96 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.55_seed42] Update 900/1000 | Return: -18.93 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.55_seed42] Update 1000/1000 | Return: -20.05 | Load: 1.00 | Entropy: 0.688
+Saved run log -> runs/belief_attention_gru_N3_r0.55_seed42.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.55_seed42.pt
+FINISH belief_attention r=0.55 seed=42
+START belief_attention r=0.55 seed=43
+[belief_attention_gru_N3_r0.55_seed43] Update 001/1000 | Return: -27.16 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.55_seed43] Update 100/1000 | Return: -22.46 | Load: 1.00 | Entropy: 0.648
+[belief_attention_gru_N3_r0.55_seed43] Update 200/1000 | Return: -23.19 | Load: 1.00 | Entropy: 0.671
+[belief_attention_gru_N3_r0.55_seed43] Update 300/1000 | Return: -20.97 | Load: 1.00 | Entropy: 0.669
+[belief_attention_gru_N3_r0.55_seed43] Update 400/1000 | Return: -20.85 | Load: 1.00 | Entropy: 0.668
+[belief_attention_gru_N3_r0.55_seed43] Update 500/1000 | Return: -22.24 | Load: 1.00 | Entropy: 0.678
+[belief_attention_gru_N3_r0.55_seed43] Update 600/1000 | Return: -18.51 | Load: 1.00 | Entropy: 0.681
+[belief_attention_gru_N3_r0.55_seed43] Update 700/1000 | Return: -19.50 | Load: 1.00 | Entropy: 0.679
+[belief_attention_gru_N3_r0.55_seed43] Update 800/1000 | Return: -19.61 | Load: 1.00 | Entropy: 0.680
+[belief_attention_gru_N3_r0.55_seed43] Update 900/1000 | Return: -20.53 | Load: 1.00 | Entropy: 0.681
+[belief_attention_gru_N3_r0.55_seed43] Update 1000/1000 | Return: -19.38 | Load: 1.00 | Entropy: 0.686
+Saved run log -> runs/belief_attention_gru_N3_r0.55_seed43.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.55_seed43.pt
+FINISH belief_attention r=0.55 seed=43
+START belief_attention r=0.55 seed=44
+[belief_attention_gru_N3_r0.55_seed44] Update 001/1000 | Return: -28.50 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.55_seed44] Update 100/1000 | Return: -23.59 | Load: 1.00 | Entropy: 0.692
+[belief_attention_gru_N3_r0.55_seed44] Update 200/1000 | Return: -23.31 | Load: 1.00 | Entropy: 0.679
+[belief_attention_gru_N3_r0.55_seed44] Update 300/1000 | Return: -18.25 | Load: 1.00 | Entropy: 0.656
+[belief_attention_gru_N3_r0.55_seed44] Update 400/1000 | Return: -22.16 | Load: 1.00 | Entropy: 0.629
+[belief_attention_gru_N3_r0.55_seed44] Update 500/1000 | Return: -18.14 | Load: 1.00 | Entropy: 0.641
+[belief_attention_gru_N3_r0.55_seed44] Update 600/1000 | Return: -19.35 | Load: 1.00 | Entropy: 0.677
+[belief_attention_gru_N3_r0.55_seed44] Update 700/1000 | Return: -19.22 | Load: 1.00 | Entropy: 0.683
+[belief_attention_gru_N3_r0.55_seed44] Update 800/1000 | Return: -20.25 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.55_seed44] Update 900/1000 | Return: -17.32 | Load: 1.00 | Entropy: 0.686
+[belief_attention_gru_N3_r0.55_seed44] Update 1000/1000 | Return: -18.71 | Load: 1.00 | Entropy: 0.688
+Saved run log -> runs/belief_attention_gru_N3_r0.55_seed44.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.55_seed44.pt
+FINISH belief_attention r=0.55 seed=44
+START belief_attention r=0.55 seed=45
+[belief_attention_gru_N3_r0.55_seed45] Update 001/1000 | Return: -28.13 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.55_seed45] Update 100/1000 | Return: -24.59 | Load: 1.00 | Entropy: 0.682
+[belief_attention_gru_N3_r0.55_seed45] Update 200/1000 | Return: -22.22 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.55_seed45] Update 300/1000 | Return: -20.58 | Load: 1.00 | Entropy: 0.626
+[belief_attention_gru_N3_r0.55_seed45] Update 400/1000 | Return: -18.35 | Load: 1.00 | Entropy: 0.663
+[belief_attention_gru_N3_r0.55_seed45] Update 500/1000 | Return: -19.83 | Load: 1.00 | Entropy: 0.674
+[belief_attention_gru_N3_r0.55_seed45] Update 600/1000 | Return: -18.88 | Load: 1.00 | Entropy: 0.667
+[belief_attention_gru_N3_r0.55_seed45] Update 700/1000 | Return: -19.51 | Load: 1.00 | Entropy: 0.674
+[belief_attention_gru_N3_r0.55_seed45] Update 800/1000 | Return: -19.73 | Load: 1.00 | Entropy: 0.676
+[belief_attention_gru_N3_r0.55_seed45] Update 900/1000 | Return: -19.72 | Load: 1.00 | Entropy: 0.672
+[belief_attention_gru_N3_r0.55_seed45] Update 1000/1000 | Return: -19.42 | Load: 1.00 | Entropy: 0.655
+Saved run log -> runs/belief_attention_gru_N3_r0.55_seed45.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.55_seed45.pt
+FINISH belief_attention r=0.55 seed=45
+START belief_attention r=0.55 seed=46
+[belief_attention_gru_N3_r0.55_seed46] Update 001/1000 | Return: -30.29 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.55_seed46] Update 100/1000 | Return: -22.36 | Load: 1.00 | Entropy: 0.678
+[belief_attention_gru_N3_r0.55_seed46] Update 200/1000 | Return: -22.15 | Load: 1.00 | Entropy: 0.641
+[belief_attention_gru_N3_r0.55_seed46] Update 300/1000 | Return: -19.36 | Load: 1.00 | Entropy: 0.630
+[belief_attention_gru_N3_r0.55_seed46] Update 400/1000 | Return: -19.96 | Load: 1.00 | Entropy: 0.671
+[belief_attention_gru_N3_r0.55_seed46] Update 500/1000 | Return: -19.72 | Load: 1.00 | Entropy: 0.684
+[belief_attention_gru_N3_r0.55_seed46] Update 600/1000 | Return: -20.42 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.55_seed46] Update 700/1000 | Return: -18.84 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.55_seed46] Update 800/1000 | Return: -16.95 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.55_seed46] Update 900/1000 | Return: -18.73 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.55_seed46] Update 1000/1000 | Return: -20.19 | Load: 1.00 | Entropy: 0.691
+Saved run log -> runs/belief_attention_gru_N3_r0.55_seed46.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.55_seed46.pt
+FINISH belief_attention r=0.55 seed=46
+START belief_attention r=0.80 seed=42
+[belief_attention_gru_N3_r0.8_seed42] Update 001/1000 | Return: -25.10 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.8_seed42] Update 100/1000 | Return: -22.29 | Load: 1.00 | Entropy: 0.690
+[belief_attention_gru_N3_r0.8_seed42] Update 200/1000 | Return: -19.24 | Load: 1.00 | Entropy: 0.626
+[belief_attention_gru_N3_r0.8_seed42] Update 300/1000 | Return: -18.08 | Load: 1.00 | Entropy: 0.678
+[belief_attention_gru_N3_r0.8_seed42] Update 400/1000 | Return: -18.26 | Load: 1.00 | Entropy: 0.680
+[belief_attention_gru_N3_r0.8_seed42] Update 500/1000 | Return: -17.81 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.8_seed42] Update 600/1000 | Return: -19.09 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.8_seed42] Update 700/1000 | Return: -15.15 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.8_seed42] Update 800/1000 | Return: -16.25 | Load: 1.00 | Entropy: 0.691
+[belief_attention_gru_N3_r0.8_seed42] Update 900/1000 | Return: -17.00 | Load: 1.00 | Entropy: 0.691
+[belief_attention_gru_N3_r0.8_seed42] Update 1000/1000 | Return: -18.21 | Load: 1.00 | Entropy: 0.691
+Saved run log -> runs/belief_attention_gru_N3_r0.8_seed42.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.8_seed42.pt
+FINISH belief_attention r=0.80 seed=42
+START belief_attention r=0.80 seed=43
+[belief_attention_gru_N3_r0.8_seed43] Update 001/1000 | Return: -27.10 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.8_seed43] Update 100/1000 | Return: -21.63 | Load: 1.00 | Entropy: 0.645
+[belief_attention_gru_N3_r0.8_seed43] Update 200/1000 | Return: -19.05 | Load: 1.00 | Entropy: 0.674
+[belief_attention_gru_N3_r0.8_seed43] Update 300/1000 | Return: -19.87 | Load: 1.00 | Entropy: 0.677
+[belief_attention_gru_N3_r0.8_seed43] Update 400/1000 | Return: -19.18 | Load: 1.00 | Entropy: 0.681
+[belief_attention_gru_N3_r0.8_seed43] Update 500/1000 | Return: -19.16 | Load: 1.00 | Entropy: 0.684
+[belief_attention_gru_N3_r0.8_seed43] Update 600/1000 | Return: -16.63 | Load: 1.00 | Entropy: 0.686
+[belief_attention_gru_N3_r0.8_seed43] Update 700/1000 | Return: -16.70 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.8_seed43] Update 800/1000 | Return: -17.09 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.8_seed43] Update 900/1000 | Return: -17.18 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.8_seed43] Update 1000/1000 | Return: -17.16 | Load: 1.00 | Entropy: 0.688
+Saved run log -> runs/belief_attention_gru_N3_r0.8_seed43.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.8_seed43.pt
+FINISH belief_attention r=0.80 seed=43
+START belief_attention r=0.80 seed=44
+[belief_attention_gru_N3_r0.8_seed44] Update 001/1000 | Return: -28.58 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.8_seed44] Update 100/1000 | Return: -22.54 | Load: 1.00 | Entropy: 0.692
+[belief_attention_gru_N3_r0.8_seed44] Update 200/1000 | Return: -18.60 | Load: 1.00 | Entropy: 0.679
+[belief_attention_gru_N3_r0.8_seed44] Update 300/1000 | Return: -18.85 | Load: 1.00 | Entropy: 0.675
+[belief_attention_gru_N3_r0.8_seed44] Update 400/1000 | Return: -19.61 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.8_seed44] Update 500/1000 | Return: -16.85 | Load: 1.00 | Entropy: 0.680
+[belief_attention_gru_N3_r0.8_seed44] Update 600/1000 | Return: -19.07 | Load: 1.00 | Entropy: 0.685
+[belief_attention_gru_N3_r0.8_seed44] Update 700/1000 | Return: -16.90 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.8_seed44] Update 800/1000 | Return: -18.15 | Load: 1.00 | Entropy: 0.683
+[belief_attention_gru_N3_r0.8_seed44] Update 900/1000 | Return: -18.44 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.8_seed44] Update 1000/1000 | Return: -16.96 | Load: 1.00 | Entropy: 0.685
+Saved run log -> runs/belief_attention_gru_N3_r0.8_seed44.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.8_seed44.pt
+FINISH belief_attention r=0.80 seed=44
+START belief_attention r=0.80 seed=45
+[belief_attention_gru_N3_r0.8_seed45] Update 001/1000 | Return: -28.16 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.8_seed45] Update 100/1000 | Return: -23.51 | Load: 1.00 | Entropy: 0.685
+[belief_attention_gru_N3_r0.8_seed45] Update 200/1000 | Return: -20.11 | Load: 1.00 | Entropy: 0.678
+[belief_attention_gru_N3_r0.8_seed45] Update 300/1000 | Return: -19.63 | Load: 1.00 | Entropy: 0.623
+[belief_attention_gru_N3_r0.8_seed45] Update 400/1000 | Return: -16.69 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.8_seed45] Update 500/1000 | Return: -18.51 | Load: 1.00 | Entropy: 0.681
+[belief_attention_gru_N3_r0.8_seed45] Update 600/1000 | Return: -16.94 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.8_seed45] Update 700/1000 | Return: -16.69 | Load: 1.00 | Entropy: 0.684
+[belief_attention_gru_N3_r0.8_seed45] Update 800/1000 | Return: -16.47 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.8_seed45] Update 900/1000 | Return: -15.80 | Load: 1.00 | Entropy: 0.688
+[belief_attention_gru_N3_r0.8_seed45] Update 1000/1000 | Return: -16.51 | Load: 1.00 | Entropy: 0.690
+Saved run log -> runs/belief_attention_gru_N3_r0.8_seed45.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.8_seed45.pt
+FINISH belief_attention r=0.80 seed=45
+START belief_attention r=0.80 seed=46
+[belief_attention_gru_N3_r0.8_seed46] Update 001/1000 | Return: -30.69 | Load: 1.00 | Entropy: 0.693
+[belief_attention_gru_N3_r0.8_seed46] Update 100/1000 | Return: -22.17 | Load: 1.00 | Entropy: 0.681
+[belief_attention_gru_N3_r0.8_seed46] Update 200/1000 | Return: -21.92 | Load: 1.00 | Entropy: 0.635
+[belief_attention_gru_N3_r0.8_seed46] Update 300/1000 | Return: -16.14 | Load: 1.00 | Entropy: 0.661
+[belief_attention_gru_N3_r0.8_seed46] Update 400/1000 | Return: -17.73 | Load: 1.00 | Entropy: 0.681
+[belief_attention_gru_N3_r0.8_seed46] Update 500/1000 | Return: -19.41 | Load: 1.00 | Entropy: 0.675
+[belief_attention_gru_N3_r0.8_seed46] Update 600/1000 | Return: -17.64 | Load: 1.00 | Entropy: 0.684
+[belief_attention_gru_N3_r0.8_seed46] Update 700/1000 | Return: -17.50 | Load: 1.00 | Entropy: 0.685
+[belief_attention_gru_N3_r0.8_seed46] Update 800/1000 | Return: -16.58 | Load: 1.00 | Entropy: 0.687
+[belief_attention_gru_N3_r0.8_seed46] Update 900/1000 | Return: -17.41 | Load: 1.00 | Entropy: 0.689
+[belief_attention_gru_N3_r0.8_seed46] Update 1000/1000 | Return: -18.22 | Load: 1.00 | Entropy: 0.687
+Saved run log -> runs/belief_attention_gru_N3_r0.8_seed46.csv
+Saved model checkpoint -> checkpoints/belief_attention_gru_N3_r0.8_seed46.pt
+FINISH belief_attention r=0.80 seed=46
