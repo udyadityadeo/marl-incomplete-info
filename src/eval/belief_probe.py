@@ -9,12 +9,9 @@ from src.algos.mappo import SharedActor
 from src.envs.kaz_wrapper import KAZVisibilityWrapper
 
 
-
-def collect_probe_dataset(ckpt_path: str, n_episodes: int = 40, seed: int = 999):
-    ckpt = torch.load(ckpt_path, weights_only=False)
+def build_actor_from_checkpoint(ckpt):
     cfg = ckpt["config"]
     encoder_type = cfg.get("encoder", "mlp")
-
     actor = SharedActor(
         obs_dim=ckpt["obs_dim"],
         n_agents=cfg["n_agents"],
@@ -33,60 +30,112 @@ def collect_probe_dataset(ckpt_path: str, n_episodes: int = 40, seed: int = 999)
 
     actor.load_state_dict(ckpt["actor_state_dict"])
     actor.eval()
+    return actor
 
+
+def _collect_rollout_data(
+    ckpt_path: str,
+    n_episodes: int,
+    seed: int,
+    max_cycles: int | None,
+    collect_probe_data: bool,
+):
+    ckpt = torch.load(ckpt_path, weights_only=False)
+    cfg = ckpt["config"]
+    encoder_type = cfg.get("encoder", "mlp")
+    actor = build_actor_from_checkpoint(ckpt)
+
+    rollout_cycles = max_cycles if max_cycles is not None else cfg["max_cycles"]
     if cfg.get("env", "simple_spread") == "kaz":
         env = KAZVisibilityWrapper(
             num_archers=2,
             num_knights=2,
             max_zombies=6,
-            max_cycles=cfg["max_cycles"],
+            max_cycles=rollout_cycles,
             vis_radius=cfg["vis_radius"],
         )
         agent_ids = env.possible_agents
     else:
         base_env = simple_spread.parallel_env(
             N=cfg["n_agents"],
-            max_cycles=cfg["max_cycles"],
+            max_cycles=rollout_cycles,
             continuous_actions=False,
         )
         env = MPEVisibilityWrapper(base_env, vis_radius=cfg["vis_radius"])
         agent_ids = env.agents
 
-    embeddings, states, entropies = [], [], []
+    embeddings, states = [], []
+    returns, loads, entropies = [], [], []
     with torch.no_grad():
         for ep in range(n_episodes):
             obs_dict, infos = env.reset(seed=seed + ep)
             h_gru = actor.init_hidden(batch_size=1) if encoder_type == "gru" else None
+            episode_return = 0.0
 
-            for _ in range(cfg["max_cycles"]):
+            for _ in range(rollout_cycles):
                 obs_t = torch.as_tensor(
                     np.stack([obs_dict[a] for a in agent_ids]),
                     dtype=torch.float32,
                 ).unsqueeze(0)
 
                 post_comm, h_gru, comm_metrics = actor.encode_and_comm(obs_t, h_gru)
-                embeddings.append(post_comm.squeeze(0))
-
-                global_state = torch.as_tensor(infos[agent_ids[0]]["global_state"], dtype=torch.float32)
-                states.append(global_state.unsqueeze(0).expand(cfg["n_agents"], -1))
-                entropies.append(comm_metrics["attn_entropy"])
+                loads.append(float(comm_metrics.get("msg_load", 0.0)))
+                entropies.append(float(comm_metrics.get("attn_entropy", 0.0)))
+                if collect_probe_data:
+                    embeddings.append(post_comm.squeeze(0))
+                    global_state = torch.as_tensor(
+                        infos[agent_ids[0]]["global_state"], dtype=torch.float32
+                    )
+                    states.append(global_state.unsqueeze(0).expand(cfg["n_agents"], -1))
 
                 logits = actor.policy_head(post_comm).squeeze(0)
                 acts = torch.argmax(logits, dim=-1)
                 act_dict = {a: int(acts[i].item()) for i, a in enumerate(agent_ids)}
 
-                obs_dict, _, terms, truncs, infos = env.step(act_dict)
-                if all(terms.values()) or all(truncs.values()):
+                obs_dict, rewards, terms, truncs, infos = env.step(act_dict)
+                episode_return += sum(rewards.values()) / cfg["n_agents"]
+                if all(terms.get(a, False) or truncs.get(a, False) for a in agent_ids):
                     break
+            returns.append(episode_return)
 
     if hasattr(env, "close"):
         env.close()
     else:
         env.env.close()
 
-    X = torch.cat(embeddings, dim=0)
-    Y = torch.cat(states, dim=0)
-    return X, Y, float(np.mean(entropies)), cfg
+    if collect_probe_data:
+        return torch.cat(embeddings, dim=0), torch.cat(states, dim=0), float(np.mean(entropies)), cfg
+    return {
+        "returns": np.asarray(returns, dtype=np.float64),
+        "msg_load": float(np.mean(loads)),
+        "attn_entropy": float(np.mean(entropies)),
+        "config": cfg,
+    }
+
+
+def collect_probe_dataset(ckpt_path: str, n_episodes: int = 40, seed: int = 999):
+    return _collect_rollout_data(
+        ckpt_path,
+        n_episodes=n_episodes,
+        seed=seed,
+        max_cycles=None,
+        collect_probe_data=True,
+    )
+
+
+def collect_evaluation_rollouts(
+    ckpt_path: str,
+    n_episodes: int = 40,
+    seed: int = 999,
+    max_cycles: int = 150,
+):
+    return _collect_rollout_data(
+        ckpt_path,
+        n_episodes=n_episodes,
+        seed=seed,
+        max_cycles=max_cycles,
+        collect_probe_data=False,
+    )
 
 
 def evaluate_belief_recovery(ckpt_path: str):

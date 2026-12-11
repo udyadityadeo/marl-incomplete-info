@@ -1,7 +1,11 @@
+import argparse
 import csv
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
+import torch
+from src.eval.belief_probe import build_actor_from_checkpoint, collect_evaluation_rollouts
 from src.eval.metrics import summarize_iqm
 
 PROTOCOLS = [
@@ -10,6 +14,9 @@ PROTOCOLS = [
     ("attention", "Attention", "#e67e22"),
     ("belief_attention", "Belief-Attention", "#27ae60"),
 ]
+KAZ_RADII = (0.15, 0.25, 0.35, 0.50)
+KAZ_ENCODERS = ("gru", "mlp")
+KAZ_SEEDS = tuple(range(42, 47))
 
 
 def load_metric_runs(
@@ -89,7 +96,452 @@ def eval_pareto(encoder: str = "gru", n_agents: int = 3, vis_radius: float = 0.3
     return pareto
 
 
-def main():
+def validate_kaz_checkpoints(checkpoint_dir: str | Path = "checkpoints"):
+    checkpoint_dir = Path(checkpoint_dir)
+    checkpoints = {}
+    for comm, _, _ in PROTOCOLS:
+        checkpoints[comm] = {}
+        for seed in range(42, 47):
+            path = checkpoint_dir / f"kaz_{comm}_gru_N4_r0.35_seed{seed}.pt"
+            if not path.is_file():
+                raise FileNotFoundError(f"Missing KAZ checkpoint for {comm}, seed {seed}: {path}")
+            try:
+                config = torch.load(path, map_location="cpu", weights_only=False)["config"]
+            except Exception as exc:
+                raise ValueError(f"Could not read checkpoint config from {path}") from exc
+
+            expected = {
+                "env": "kaz",
+                "comm": comm,
+                "encoder": "gru",
+                "n_agents": 4,
+                "vis_radius": 0.35,
+                "seed": seed,
+                "gate_tau": 0.0,
+            }
+            mismatches = []
+            for key, value in expected.items():
+                actual = config.get(key, 0.0 if key == "gate_tau" else None)
+                if key == "vis_radius":
+                    matches = actual is not None and np.isclose(float(actual), value, rtol=0.0, atol=1e-8)
+                elif key == "gate_tau":
+                    matches = np.isclose(float(actual), value, rtol=0.0, atol=1e-8)
+                else:
+                    matches = actual == value
+                if not matches:
+                    mismatches.append(f"{key}={actual!r} (expected {value!r})")
+            if mismatches:
+                raise ValueError(f"Incompatible KAZ checkpoint {path}: {', '.join(mismatches)}")
+            checkpoints[comm][seed] = path
+    return checkpoints
+
+
+def eval_kaz(
+    checkpoint_dir: str | Path = "checkpoints",
+    report_path: str | Path = "runs/kaz_n4_gru_r0.35_evaluation.md",
+    n_episodes: int = 40,
+    seed: int = 999,
+    max_cycles: int = 150,
+):
+    checkpoints = validate_kaz_checkpoints(checkpoint_dir)
+    scores, metadata = {}, {}
+    for comm, _, _ in PROTOCOLS:
+        seed_returns, loads, entropies = [], [], []
+        for run_seed in range(42, 47):
+            rollout = collect_evaluation_rollouts(
+                str(checkpoints[comm][run_seed]),
+                n_episodes=n_episodes,
+                seed=seed,
+                max_cycles=max_cycles,
+            )
+            episode_returns = np.asarray(rollout["returns"], dtype=np.float64)
+            if len(episode_returns) != n_episodes or not np.isfinite(episode_returns).all():
+                raise ValueError(
+                    f"Invalid evaluation returns for {comm}, checkpoint seed {run_seed}: "
+                    f"expected {n_episodes} finite episodes, got {len(episode_returns)}"
+                )
+            if not np.isfinite([rollout["msg_load"], rollout["attn_entropy"]]).all():
+                raise ValueError(f"Non-finite communication metrics for {comm}, seed {run_seed}")
+            seed_returns.append(float(np.mean(episode_returns)))
+            loads.append(float(rollout["msg_load"]))
+            entropies.append(float(rollout["attn_entropy"]))
+
+        scores[comm] = np.asarray(seed_returns, dtype=np.float64)
+        metadata[comm] = {
+            "msg_load": float(np.mean(loads)),
+            "msg_load_sd": float(np.std(loads, ddof=1)),
+            "attn_entropy": float(np.mean(entropies)),
+            "attn_entropy_sd": float(np.std(entropies, ddof=1)),
+        }
+
+    summary = summarize_iqm(scores, reps=10000, seed=42)
+    seed_end = seed + n_episodes - 1
+    lines = [
+        "# KAZ Greedy Rollout Evaluation",
+        "",
+        "Environment: PettingZoo `knights_archers_zombies_v11` through `KAZVisibilityWrapper`; "
+        "N=4, visibility radius=0.35, GRU, ungated communication, five checkpoint seeds (42–46).",
+        f"Evaluation: {n_episodes} greedy episodes per checkpoint, reset seeds {seed}–{seed_end}, "
+        f"{max_cycles} cycles maximum per episode. The environment and rollout both use this fixed "
+        "cycle limit regardless of each checkpoint's training horizon; the GRU state resets each episode.",
+        "Each episode return is the sum of per-cycle mean rewards across the four fixed agent slots. "
+        "Each checkpoint contributes its mean episode return; IQM and 95% bootstrap confidence "
+        "intervals use `summarize_iqm` across the five checkpoint-seed means (10,000 resamples, seed 42). "
+        "Load and attention entropy are averaged over rollout timesteps within each checkpoint and "
+        "reported as mean ± sample SD across the five checkpoint seeds.",
+        "",
+        "| Protocol | Checkpoints | IQM [95% CI] | Message load (mean ± SD) | Attention entropy (mean ± SD) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for comm, label, _ in PROTOCOLS:
+        stats = summary[comm]
+        metrics = metadata[comm]
+        lines.append(
+            f"| {label} | {stats['n_seeds']} | {stats['iqm']:.3f} "
+            f"[{stats['ci_low']:.3f}, {stats['ci_high']:.3f}] | "
+            f"{metrics['msg_load']:.3f} ± {metrics['msg_load_sd']:.3f} | "
+            f"{metrics['attn_entropy']:.3f} ± {metrics['attn_entropy_sd']:.3f} |"
+        )
+
+    text = "\n".join(lines) + "\n"
+    report_path = Path(report_path)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(text)
+    print(text, end="")
+    print(f"Saved {report_path}")
+    return summary, metadata
+
+
+def _checkpoint_architecture(ckpt, encoder):
+    if encoder == "gru":
+        return "GRU"
+    if encoder == "mlp":
+        if "encoder.2.weight" in ckpt["actor_state_dict"]:
+            return "MLP-2-layer"
+        return "MLP-1-layer"
+    return f"unknown ({encoder})"
+
+
+def _kaz_value_matches(actual, expected):
+    return actual == expected
+
+
+def discover_kaz_checkpoints(
+    checkpoint_dir: str | Path = "checkpoints",
+    radii: tuple[float, ...] = KAZ_RADII,
+    seeds: tuple[int, ...] = KAZ_SEEDS,
+):
+    """Find compatible ungated KAZ N=4 checkpoints and retain separate training cohorts."""
+    checkpoint_dir = Path(checkpoint_dir)
+    groups = {}
+    gated = []
+    incompatible = []
+    duplicate_seeds = {}
+    for path in sorted(checkpoint_dir.rglob("kaz_*.pt")):
+        try:
+            ckpt = torch.load(path, map_location="cpu", weights_only=False)
+            cfg = ckpt["config"]
+        except Exception as exc:
+            incompatible.append(f"{path}: could not read checkpoint/config ({exc})")
+            continue
+        if not isinstance(cfg, dict):
+            incompatible.append(f"{path}: checkpoint config is not a dictionary")
+            continue
+
+        try:
+            is_target = int(cfg.get("n_agents", -1)) == 4
+            radius = float(cfg.get("vis_radius"))
+        except (TypeError, ValueError):
+            if cfg.get("env") == "kaz":
+                incompatible.append(f"{path}: missing or invalid KAZ agent/radius metadata")
+            continue
+        if not is_target or not any(np.isclose(radius, r, rtol=0.0, atol=1e-8) for r in radii):
+            continue
+        if cfg.get("env") != "kaz":
+            incompatible.append(f"{path}: environment metadata {cfg.get('env')!r} (expected 'kaz')")
+            continue
+
+        comm = cfg.get("comm")
+        encoder = cfg.get("encoder", "mlp")
+        try:
+            seed = int(cfg["seed"])
+            gate_tau = float(cfg.get("gate_tau", 0.0))
+        except (KeyError, TypeError, ValueError):
+            incompatible.append(f"{path}: missing or invalid seed/gate metadata")
+            continue
+        if comm not in {protocol for protocol, _, _ in PROTOCOLS}:
+            incompatible.append(f"{path}: unsupported communication protocol {comm!r}")
+            continue
+        if encoder not in KAZ_ENCODERS or seed not in seeds:
+            incompatible.append(
+                f"{path}: unsupported encoder/seed combination encoder={encoder!r}, seed={seed}"
+            )
+            continue
+        if not _kaz_value_matches(cfg.get("env"), "kaz") or not _kaz_value_matches(
+            cfg.get("n_agents"), 4
+        ) or not any(np.isclose(radius, r, rtol=0.0, atol=1e-8) for r in radii):
+            incompatible.append(f"{path}: checkpoint metadata does not match the requested KAZ N=4 sweep")
+            continue
+        if not np.isclose(gate_tau, 0.0, rtol=0.0, atol=1e-8):
+            gated.append({"path": path, "radius": radius, "comm": comm, "encoder": encoder,
+                          "seed": seed, "gate_tau": gate_tau})
+            continue
+
+        expected = {
+            "comm": comm,
+            "encoder": encoder,
+            "seed": seed,
+        }
+        mismatch = [
+            f"{key}={cfg.get(key)!r} (expected {value!r})"
+            for key, value in expected.items()
+            if not _kaz_value_matches(cfg.get(key), value)
+        ]
+        if not any(np.isclose(radius, r, rtol=0.0, atol=1e-8) for r in radii):
+            mismatch.append(f"vis_radius={radius!r} (not requested)")
+        if mismatch:
+            incompatible.append(f"{path}: " + ", ".join(mismatch))
+            continue
+        try:
+            build_actor_from_checkpoint(ckpt)
+        except Exception as exc:
+            incompatible.append(f"{path}: actor architecture/state-dict mismatch ({exc})")
+            continue
+
+        matched_radius = next(r for r in radii if np.isclose(radius, r, rtol=0.0, atol=1e-8))
+        architecture = _checkpoint_architecture(ckpt, encoder)
+        cohort = (
+            cfg.get("max_cycles"),
+            cfg.get("episodes_per_update"),
+            architecture,
+        )
+        key = (matched_radius, comm, encoder, *cohort)
+        groups.setdefault(key, {})
+        duplicate_seeds.setdefault(key, set())
+        if seed in duplicate_seeds[key]:
+            incompatible.append(
+                f"{path}: repeated duplicate checkpoint for radius={matched_radius}, "
+                f"protocol={comm}, encoder={encoder}, seed={seed}, cohort={cohort}"
+            )
+            continue
+        if seed in groups[key]:
+            incompatible.append(
+                f"{path}: duplicate checkpoint for radius={matched_radius}, protocol={comm}, "
+                f"encoder={encoder}, seed={seed}, cohort={cohort} (also {groups[key][seed]})"
+            )
+            del groups[key][seed]
+            duplicate_seeds[key].add(seed)
+            continue
+        groups[key][seed] = path
+
+    return groups, gated, incompatible
+
+
+def eval_kaz_visibility_sweep(
+    checkpoint_dir: str | Path = "checkpoints",
+    report_path: str | Path = "runs/kaz_n4_visibility_evaluation.md",
+    n_episodes: int = 40,
+    seed: int = 999,
+    max_cycles: int = 150,
+    workers: int = 4,
+):
+    if n_episodes < 1 or max_cycles < 1 or workers < 1:
+        raise ValueError("n_episodes, max_cycles, and workers must all be positive")
+
+    groups, gated, incompatible = discover_kaz_checkpoints(checkpoint_dir)
+    jobs = []
+    for group_key, checkpoints in groups.items():
+        radius, comm, encoder, train_cycles, train_episodes, architecture = group_key
+        for checkpoint_seed, path in checkpoints.items():
+            jobs.append((group_key, checkpoint_seed, path))
+
+    evaluations = {}
+    failures = []
+
+    def run_checkpoint(job):
+        group_key, checkpoint_seed, path = job
+        result = collect_evaluation_rollouts(
+            str(path), n_episodes=n_episodes, seed=seed, max_cycles=max_cycles
+        )
+        returns = np.asarray(result["returns"], dtype=np.float64)
+        metrics = np.asarray([result["msg_load"], result["attn_entropy"]], dtype=np.float64)
+        if len(returns) != n_episodes or not np.isfinite(returns).all():
+            raise ValueError(f"expected {n_episodes} finite episode returns, got {len(returns)}")
+        if not np.isfinite(metrics).all():
+            raise ValueError("non-finite message-load/attention-entropy metric")
+        return group_key, checkpoint_seed, path, float(np.mean(returns)), *metrics.tolist()
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {executor.submit(run_checkpoint, job): job for job in jobs}
+        for future in as_completed(futures):
+            job = futures[future]
+            try:
+                result = future.result()
+            except Exception as exc:
+                failures.append(f"{job[2]}: evaluation failed ({exc})")
+                continue
+            group_key, checkpoint_seed, path, mean_return, load, entropy = result
+            evaluations.setdefault(group_key, {})[checkpoint_seed] = {
+                "path": path,
+                "return": mean_return,
+                "msg_load": load,
+                "attn_entropy": entropy,
+            }
+
+    score_map = {
+        repr(key): np.asarray([row["return"] for _, row in sorted(values.items())], dtype=np.float64)
+        for key, values in evaluations.items()
+        if values
+    }
+    summaries = summarize_iqm(score_map, reps=10000, seed=42) if score_map else {}
+    summary_by_group = {key: summaries[repr(key)] for key in evaluations if repr(key) in summaries}
+
+    lines = [
+        "# KAZ N=4 Visibility and Encoder Evaluation",
+        "",
+        "Environment: PettingZoo `knights_archers_zombies_v11` via `KAZVisibilityWrapper`; "
+        "all results are fresh greedy evaluation rollouts, not training-log returns.",
+        f"Protocol: {n_episodes} episodes per checkpoint, reset seeds {seed}–{seed + n_episodes - 1}, "
+        f"and a fixed {max_cycles}-cycle maximum per episode. All cohorts use these same held-out "
+        "evaluation settings regardless of their training horizon; GRU state is reset at every episode.",
+        "Each episode return sums the per-cycle mean reward across the four fixed agent slots. "
+        "The IQM and 95% bootstrap interval use `summarize_iqm` over the checkpoint-level mean returns "
+        "(10,000 resamples, bootstrap seed 42); each checkpoint is one seed-level unit. Load and "
+        "attention entropy are timestep means within checkpoint, then reported as mean ± sample SD "
+        "across checkpoint seeds.",
+        "",
+        "## Results",
+        "",
+        "A singleton cohort has a degenerate interval from `summarize_iqm`; interpret its uncertainty cautiously.",
+        "",
+        "| Radius | Protocol | Encoder / actor | Training cohort (cycles / episodes per update) | Seeds | IQM [95% CI] | Message load (mean ± SD) | Attention entropy (mean ± SD) |",
+        "|---:|---|---|---|---:|---:|---:|---:|",
+    ]
+
+    def cohort_sort(item):
+        return tuple(str(value) for value in item)
+
+    for group_key in sorted(evaluations, key=cohort_sort):
+        radius, comm, encoder, train_cycles, train_episodes, architecture = group_key
+        values = evaluations[group_key]
+        summary = summary_by_group.get(group_key)
+        if summary is None:
+            continue
+        loads = np.asarray([entry["msg_load"] for _, entry in sorted(values.items())])
+        entropies = np.asarray([entry["attn_entropy"] for _, entry in sorted(values.items())])
+        load_sd = float(np.std(loads, ddof=1)) if len(loads) > 1 else 0.0
+        entropy_sd = float(np.std(entropies, ddof=1)) if len(entropies) > 1 else 0.0
+        cohort_text = f"{train_cycles if train_cycles is not None else 'unknown'} / {train_episodes if train_episodes is not None else 'unknown'}"
+        lines.append(
+            f"| {radius:.2f} | {comm} | {encoder} ({architecture}) | {cohort_text} | "
+            f"{summary['n_seeds']} | {summary['iqm']:.3f} [{summary['ci_low']:.3f}, {summary['ci_high']:.3f}] | "
+            f"{float(np.mean(loads)):.3f} ± {load_sd:.3f} | "
+            f"{float(np.mean(entropies)):.3f} ± {entropy_sd:.3f} |"
+        )
+        missing_in_cohort = sorted(set(KAZ_SEEDS) - set(values))
+        if missing_in_cohort:
+            lines.append(
+                f"| ↳ missing | {comm} | {encoder} ({architecture}) | {cohort_text} | "
+                f"{', '.join(map(str, missing_in_cohort))} | — | — | — |"
+            )
+
+    lines.extend(["", "## Missing requested checkpoints", ""])
+    found_by_config = {}
+    for group_key, values in groups.items():
+        radius, comm, encoder = group_key[:3]
+        found_by_config.setdefault((radius, comm, encoder), set()).update(values)
+    missing_count = 0
+    for radius in KAZ_RADII:
+        for comm, _, _ in PROTOCOLS:
+            for encoder in KAZ_ENCODERS:
+                missing = sorted(set(KAZ_SEEDS) - found_by_config.get((radius, comm, encoder), set()))
+                if missing:
+                    missing_count += len(missing)
+                    radius_name = f"{radius:g}"
+                    paths = ", ".join(
+                        f"`{Path(checkpoint_dir) / f'kaz_{comm}_{encoder}_N4_r{radius_name}_seed{s}.pt'}`"
+                        for s in missing
+                    )
+                    lines.append(
+                        f"- Radius {radius:.2f}, `{comm}`, `{encoder}`: missing seeds "
+                        f"{', '.join(map(str, missing))}; expected {paths}."
+                    )
+    if not missing_count:
+        lines.append("- None.")
+
+    lines.extend(["", "## Exclusions and checkpoint differences", ""])
+    if gated:
+        lines.append(f"- Excluded {len(gated)} gated checkpoints (not pooled with ungated evaluation):")
+        for item in sorted(gated, key=lambda x: (x["radius"], x["comm"], x["gate_tau"], x["seed"])):
+            lines.append(
+                f"  - `{item['path']}`: radius={item['radius']:.2f}, `{item['comm']}`, "
+                f"`{item['encoder']}`, seed {item['seed']}, gate_tau={item['gate_tau']:.2f}."
+            )
+    else:
+        lines.append("- No gated target checkpoints found.")
+    if incompatible:
+        lines.append(f"- Incompatible/unreadable checkpoints or duplicate configurations ({len(incompatible)}):")
+        lines.extend(f"  - {issue}" for issue in incompatible)
+    else:
+        lines.append("- No incompatible target checkpoints found.")
+    if failures:
+        lines.append(f"- Evaluation failures ({len(failures)}):")
+        lines.extend(f"  - {issue}" for issue in failures)
+    else:
+        lines.append("- No evaluation failures.")
+
+    cohort_inventory = {}
+    for group_key, paths in groups.items():
+        train_cycles, train_episodes, architecture = group_key[3:]
+        cohort_inventory.setdefault((train_cycles, train_episodes, architecture), 0)
+        cohort_inventory[(train_cycles, train_episodes, architecture)] += len(paths)
+    lines.extend(["", "Training cohorts discovered (evaluation remains fixed across cohorts):"])
+    for (train_cycles, train_episodes, architecture), count in sorted(cohort_inventory.items(), key=lambda x: str(x[0])):
+        lines.append(
+            f"- {architecture}: `max_cycles={train_cycles}`, `episodes_per_update={train_episodes}` "
+            f"({count} ungated checkpoints)."
+        )
+    if not cohort_inventory:
+        lines.append("- No compatible ungated checkpoint cohorts discovered.")
+
+    text = "\n".join(lines) + "\n"
+    report_path = Path(report_path)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(text)
+    print(text, end="")
+    print(f"Saved {report_path}")
+    return summary_by_group, evaluations, {"gated": gated, "incompatible": incompatible, "failures": failures}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--kaz",
+        action="store_true",
+        help="Evaluate the five-seed N=4 KAZ GRU checkpoints at visibility radius 0.35",
+    )
+    parser.add_argument(
+        "--kaz-visibility-sweep",
+        action="store_true",
+        help="Evaluate available ungated KAZ N=4 checkpoints across radii and encoders",
+    )
+    parser.add_argument("--kaz-checkpoint-dir", default="checkpoints")
+    parser.add_argument("--kaz-report", default="runs/kaz_n4_visibility_evaluation.md")
+    parser.add_argument("--kaz-workers", type=int, default=4)
+    args = parser.parse_args(argv)
+    if args.kaz and args.kaz_visibility_sweep:
+        parser.error("--kaz and --kaz-visibility-sweep are mutually exclusive")
+    if args.kaz:
+        eval_kaz()
+        return
+    if args.kaz_visibility_sweep:
+        eval_kaz_visibility_sweep(
+            checkpoint_dir=args.kaz_checkpoint_dir,
+            report_path=args.kaz_report,
+            workers=args.kaz_workers,
+        )
+        return
+
     mlp_n3 = eval_grid(None, n_agents=3, vis_radius=0.35, title="Experiment 0: MLP Baseline (N=3, r_vis=0.35)")
     gru_n3 = eval_grid("gru", n_agents=3, vis_radius=0.35, title="Experiment 1: GRU Memory (N=3, r_vis=0.35)")
     gru_n5 = eval_grid("gru", n_agents=5, vis_radius=0.35, title="Experiment 2: Team Scaling (GRU, N=5, r_vis=0.35)")

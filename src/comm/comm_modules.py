@@ -10,7 +10,7 @@ class NoComm(nn.Module):
 
     def forward(self, h: torch.Tensor):
         c = torch.zeros_like(h)
-        return c, {"attn_entropy": 0.0, "msg_load": 0.0}
+        return c, {"attn_entropy": 0.0, "msg_load": 0.0, "attn_weights": None}
 
 
 class BroadcastComm(nn.Module):
@@ -23,10 +23,10 @@ class BroadcastComm(nn.Module):
         B, N, D = h.shape
         msgs = torch.tanh(self.proj(h))
         mask = (~torch.eye(N, dtype=torch.bool, device=h.device)).float().unsqueeze(0)  # (1, N, N)
-        weights = mask / max(N - 1, 1)
-        c = torch.bmm(weights.expand(B, N, N), msgs)
+        weights = (mask / max(N - 1, 1)).expand(B, N, N)
+        c = torch.bmm(weights, msgs)
         ent = math.log(max(N - 1, 1))
-        return c, {"attn_entropy": float(ent), "msg_load": 1.0}
+        return c, {"attn_entropy": float(ent), "msg_load": 1.0, "attn_weights": weights}
 
 
 class AttentionComm(nn.Module):
@@ -68,4 +68,4 @@ class AttentionComm(nn.Module):
             msg_load = 1.0
 
         c = torch.bmm(alpha_routed, v)
-        return c, {"attn_entropy": float(ent), "msg_load": float(msg_load)}
+        return c, {"attn_entropy": float(ent), "msg_load": float(msg_load), "attn_weights": alpha}
