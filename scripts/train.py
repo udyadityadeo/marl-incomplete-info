@@ -52,6 +52,16 @@ def train(args):
         obs_dim, state_dim, act_dim = env.obs_dim, env.state_dim, env.act_dim
         n_agents = env.n_agents
         agent_ids = env.possible_agents
+    elif args.env == "cpong":
+        from src.envs.pong_wrapper import CoopPongVisibilityWrapper
+
+        env = CoopPongVisibilityWrapper(
+            max_cycles=args.max_cycles,
+            vis_radius=args.vis_radius,
+        )
+        obs_dim, state_dim, act_dim = env.obs_dim, env.state_dim, env.act_dim
+        n_agents = env.n_agents
+        agent_ids = env.agents
     else:
         base_env = simple_spread.parallel_env(
             N=args.n_agents, max_cycles=args.max_cycles, continuous_actions=False
@@ -78,7 +88,7 @@ def train(args):
     )
 
     tag = run_tag(args, n_agents)
-    out_dir = Path(args.log_dir)
+    out_dir = Path("runs/cpong") if args.env == "cpong" else Path(args.log_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     csv_path = out_dir / f"{tag}.csv"
 
@@ -192,7 +202,7 @@ def train(args):
 
     print(f"Saved run log -> {csv_path}")
 
-    ckpt_dir = Path("checkpoints")
+    ckpt_dir = Path("checkpoints/cpong") if args.env == "cpong" else Path("checkpoints")
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     ckpt_path = ckpt_dir / f"{tag}.pt"
     torch.save({
@@ -219,11 +229,16 @@ if __name__ == "__main__":
         default="belief_attention",
         choices=["no_comm", "broadcast", "attention", "belief_attention"],
     )
-    parser.add_argument("--env", type=str, default="simple_spread", choices=["simple_spread", "kaz"])
+    parser.add_argument(
+        "--env",
+        type=str,
+        default="simple_spread",
+        choices=["simple_spread", "kaz", "cpong"],
+    )
     parser.add_argument("--encoder", type=str, default="gru", choices=["mlp", "gru"])
-    parser.add_argument("--vis_radius", type=float, default=0.35)
-    parser.add_argument("--n_agents", type=int, default=3)
-    parser.add_argument("--max_cycles", type=int, default=25)
+    parser.add_argument("--vis_radius", type=float)
+    parser.add_argument("--n_agents", type=int)
+    parser.add_argument("--max_cycles", type=int)
     parser.add_argument("--updates", type=int, default=1000)
     parser.add_argument("--episodes_per_update", type=int, default=16)
     parser.add_argument("--lr", type=float, default=1e-3)
@@ -232,4 +247,12 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--log_dir", type=str, default="runs")
     args = parser.parse_args()
+    defaults = {
+        "simple_spread": {"vis_radius": 0.35, "n_agents": 3, "max_cycles": 25},
+        "kaz": {"vis_radius": 0.35, "n_agents": 4, "max_cycles": 25},
+        "cpong": {"vis_radius": 0.45, "n_agents": 2, "max_cycles": 150},
+    }
+    for argument, value in defaults[args.env].items():
+        if getattr(args, argument) is None:
+            setattr(args, argument, value)
     train(args)

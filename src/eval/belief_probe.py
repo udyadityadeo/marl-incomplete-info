@@ -36,7 +36,7 @@ def build_actor_from_checkpoint(ckpt):
 def _collect_rollout_data(
     ckpt_path: str,
     n_episodes: int,
-    seed: int,
+    seed: int | None,
     max_cycles: int | None,
     collect_probe_data: bool,
 ):
@@ -46,7 +46,10 @@ def _collect_rollout_data(
     actor = build_actor_from_checkpoint(ckpt)
 
     rollout_cycles = max_cycles if max_cycles is not None else cfg["max_cycles"]
-    if cfg.get("env", "simple_spread") == "kaz":
+    env_name = cfg.get("env", "simple_spread")
+    if seed is None:
+        seed = 9000 if env_name == "cpong" else 999
+    if env_name == "kaz":
         env = KAZVisibilityWrapper(
             num_archers=2,
             num_knights=2,
@@ -55,6 +58,14 @@ def _collect_rollout_data(
             vis_radius=cfg["vis_radius"],
         )
         agent_ids = env.possible_agents
+    elif env_name == "cpong":
+        from src.envs.pong_wrapper import CoopPongVisibilityWrapper
+
+        env = CoopPongVisibilityWrapper(
+            max_cycles=rollout_cycles,
+            vis_radius=cfg["vis_radius"],
+        )
+        agent_ids = env.agents
     else:
         base_env = simple_spread.parallel_env(
             N=cfg["n_agents"],
@@ -113,7 +124,11 @@ def _collect_rollout_data(
     }
 
 
-def collect_probe_dataset(ckpt_path: str, n_episodes: int = 40, seed: int = 999):
+def collect_probe_dataset(
+    ckpt_path: str,
+    n_episodes: int = 40,
+    seed: int | None = None,
+):
     return _collect_rollout_data(
         ckpt_path,
         n_episodes=n_episodes,

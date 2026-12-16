@@ -1,6 +1,7 @@
 import argparse
 import csv
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+import os
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -17,6 +18,9 @@ PROTOCOLS = [
 KAZ_RADII = (0.15, 0.25, 0.35, 0.50)
 KAZ_ENCODERS = ("gru", "mlp")
 KAZ_SEEDS = tuple(range(42, 47))
+CPONG_RADIUS = 0.45
+CPONG_ENCODERS = ("mlp", "gru")
+CPONG_SEEDS = tuple(range(42, 47))
 
 
 def load_metric_runs(
@@ -513,6 +517,188 @@ def eval_kaz_visibility_sweep(
     return summary_by_group, evaluations, {"gated": gated, "incompatible": incompatible, "failures": failures}
 
 
+def validate_cpong_checkpoints(checkpoint_dir: str | Path = "checkpoints/cpong"):
+    checkpoint_dir = Path(checkpoint_dir)
+    expected_paths = {}
+    for comm, _, _ in PROTOCOLS:
+        for encoder in CPONG_ENCODERS:
+            key = (comm, encoder)
+            expected_paths[key] = {
+                seed: checkpoint_dir / f"{comm}_{encoder}_N2_r{CPONG_RADIUS}_seed{seed}.pt"
+                for seed in CPONG_SEEDS
+            }
+
+    expected_files = {path for seeds in expected_paths.values() for path in seeds.values()}
+    actual_files = set(checkpoint_dir.rglob("*.pt")) if checkpoint_dir.exists() else set()
+    missing = sorted(expected_files - actual_files)
+    unexpected = sorted(actual_files - expected_files)
+    errors = []
+    if missing:
+        errors.append("missing expected checkpoints: " + ", ".join(map(str, missing)))
+    if unexpected:
+        errors.append("unexpected checkpoint files: " + ", ".join(map(str, unexpected)))
+
+    expected_config = {
+        "env": "cpong",
+        "n_agents": 2,
+        "vis_radius": CPONG_RADIUS,
+        "max_cycles": 150,
+        "episodes_per_update": 16,
+        "updates": 1000,
+        "gate_tau": 0.0,
+    }
+    for (comm, encoder), seed_paths in expected_paths.items():
+        for seed, path in seed_paths.items():
+            if not path.is_file():
+                continue
+            try:
+                checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+                config = checkpoint["config"]
+                if not isinstance(config, dict):
+                    raise ValueError("config is not a dictionary")
+                required = {
+                    **expected_config,
+                    "comm": comm,
+                    "encoder": encoder,
+                    "seed": seed,
+                }
+                mismatches = []
+                for field, expected in required.items():
+                    actual = config.get(field)
+                    if field == "vis_radius":
+                        matches = actual is not None and np.isclose(
+                            float(actual), expected, rtol=0.0, atol=1e-8
+                        )
+                    else:
+                        matches = actual == expected
+                    if not matches:
+                        mismatches.append(f"{field}={actual!r} (expected {expected!r})")
+                if mismatches:
+                    raise ValueError(", ".join(mismatches))
+                build_actor_from_checkpoint(checkpoint)
+            except Exception as exc:
+                errors.append(f"{path}: incompatible checkpoint ({exc})")
+
+    if errors:
+        raise ValueError("Invalid cpong checkpoint set:\n- " + "\n- ".join(errors))
+    return expected_paths
+
+
+def _evaluate_cpong_checkpoint(job):
+    (comm, encoder), seed, path, n_episodes, evaluation_seed, max_cycles = job
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+    result = collect_evaluation_rollouts(
+        str(path),
+        n_episodes=n_episodes,
+        seed=evaluation_seed,
+        max_cycles=max_cycles,
+    )
+    returns = np.asarray(result["returns"], dtype=np.float64)
+    if len(returns) != n_episodes or not np.isfinite(returns).all():
+        raise ValueError(f"expected {n_episodes} finite episode returns, got {len(returns)}")
+    metrics = np.asarray([result["msg_load"], result["attn_entropy"]], dtype=np.float64)
+    if not np.isfinite(metrics).all():
+        raise ValueError("non-finite message-load/attention-entropy metric")
+    return (comm, encoder), seed, float(np.mean(returns)), *metrics.tolist()
+
+
+def eval_cpong_sweep(
+    checkpoint_dir: str | Path = "checkpoints/cpong",
+    report_path: str | Path = "runs/cpong/cpong_n2_evaluation.md",
+    n_episodes: int = 40,
+    seed: int = 999,
+    max_cycles: int = 150,
+    workers: int = 8,
+):
+    if n_episodes != 40 or seed != 999 or max_cycles != 150:
+        raise ValueError("cpong sweep requires 40 episodes, reset seeds 999–1038, and max_cycles=150")
+    if workers < 1:
+        raise ValueError("workers must be positive")
+
+    checkpoints = validate_cpong_checkpoints(checkpoint_dir)
+    jobs = [
+        ((comm, encoder), checkpoint_seed, path, n_episodes, seed, max_cycles)
+        for comm, _, _ in PROTOCOLS
+        for encoder in CPONG_ENCODERS
+        for checkpoint_seed, path in checkpoints[(comm, encoder)].items()
+    ]
+    evaluations = {}
+    failures = []
+
+    if workers == 1:
+        for job in jobs:
+            try:
+                key, checkpoint_seed, mean_return, load, entropy = _evaluate_cpong_checkpoint(job)
+                evaluations.setdefault(key, {})[checkpoint_seed] = {
+                    "return": mean_return,
+                    "msg_load": load,
+                    "attn_entropy": entropy,
+                }
+            except Exception as exc:
+                failures.append(f"{job[2]}: {exc}")
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as executor:
+            futures = {executor.submit(_evaluate_cpong_checkpoint, job): job for job in jobs}
+            for future in as_completed(futures):
+                job = futures[future]
+                try:
+                    key, checkpoint_seed, mean_return, load, entropy = future.result()
+                    evaluations.setdefault(key, {})[checkpoint_seed] = {
+                        "return": mean_return,
+                        "msg_load": load,
+                        "attn_entropy": entropy,
+                    }
+                except Exception as exc:
+                    failures.append(f"{job[2]}: {exc}")
+    if failures:
+        raise RuntimeError("cpong evaluation failures:\n- " + "\n- ".join(failures))
+
+    score_map = {
+        f"{comm}/{encoder}": np.asarray(
+            [entry["return"] for _, entry in sorted(evaluations[(comm, encoder)].items())],
+            dtype=np.float64,
+        )
+        for comm, _, _ in PROTOCOLS
+        for encoder in CPONG_ENCODERS
+    }
+    summary = summarize_iqm(score_map, reps=10000, seed=42)
+    lines = [
+        "# Cooperative Pong v5 — N=2 Evaluation",
+        "",
+        "Environment: PettingZoo `cooperative_pong_v5`, wrapped with compact state observations; "
+        "all results are fresh greedy evaluation rollouts, not training-log returns.",
+        "Protocol: 40 episodes per checkpoint, reset seeds 999–1038, fixed 150-cycle cap, and "
+        "GRU hidden state reset at each episode.",
+        "Each episode return sums the per-cycle mean reward across both agents. IQM and 95% "
+        "bootstrap confidence intervals use `summarize_iqm` over the five checkpoint-level mean "
+        "returns (10,000 resamples, bootstrap seed 42). Message load and attention entropy are "
+        "timestep means within each checkpoint and are reported as mean ± sample SD across seeds.",
+        "",
+        "| Protocol | Encoder | Seeds | IQM [95% CI] | Message load (mean ± SD) | Attention entropy (mean ± SD) |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for comm, _, _ in PROTOCOLS:
+        for encoder in CPONG_ENCODERS:
+            key = (comm, encoder)
+            values = evaluations[key]
+            stats = summary[f"{comm}/{encoder}"]
+            loads = np.asarray([entry["msg_load"] for _, entry in sorted(values.items())])
+            entropies = np.asarray([entry["attn_entropy"] for _, entry in sorted(values.items())])
+            lines.append(
+                f"| {comm} | {encoder} | {stats['n_seeds']} | "
+                f"{stats['iqm']:.3f} [{stats['ci_low']:.3f}, {stats['ci_high']:.3f}] | "
+                f"{np.mean(loads):.3f} ± {np.std(loads, ddof=1):.3f} | "
+                f"{np.mean(entropies):.3f} ± {np.std(entropies, ddof=1):.3f} |"
+            )
+    text = "\n".join(lines) + "\n"
+    report_path = Path(report_path)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(text)
+    print(text, end="")
+    print(f"Saved {report_path}")
+    return summary, evaluations
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -528,9 +714,17 @@ def main(argv=None):
     parser.add_argument("--kaz-checkpoint-dir", default="checkpoints")
     parser.add_argument("--kaz-report", default="runs/kaz_n4_visibility_evaluation.md")
     parser.add_argument("--kaz-workers", type=int, default=4)
+    parser.add_argument(
+        "--cpong-sweep",
+        action="store_true",
+        help="Evaluate all uniform PettingZoo Cooperative Pong v5 N=2 checkpoints",
+    )
+    parser.add_argument("--cpong-checkpoint-dir", default="checkpoints/cpong")
+    parser.add_argument("--cpong-report", default="runs/cpong/cpong_n2_evaluation.md")
+    parser.add_argument("--cpong-workers", type=int, default=8)
     args = parser.parse_args(argv)
-    if args.kaz and args.kaz_visibility_sweep:
-        parser.error("--kaz and --kaz-visibility-sweep are mutually exclusive")
+    if sum((args.kaz, args.kaz_visibility_sweep, args.cpong_sweep)) > 1:
+        parser.error("--kaz, --kaz-visibility-sweep, and --cpong-sweep are mutually exclusive")
     if args.kaz:
         eval_kaz()
         return
@@ -539,6 +733,13 @@ def main(argv=None):
             checkpoint_dir=args.kaz_checkpoint_dir,
             report_path=args.kaz_report,
             workers=args.kaz_workers,
+        )
+        return
+    if args.cpong_sweep:
+        eval_cpong_sweep(
+            checkpoint_dir=args.cpong_checkpoint_dir,
+            report_path=args.cpong_report,
+            workers=args.cpong_workers,
         )
         return
 
